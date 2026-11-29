@@ -433,7 +433,7 @@
 
 .sim-module-header img {
     height: auto;
-    max-height: 16rem;
+    max-height: 18rem;
     max-width: none;
     vertical-align: top;
     width: auto;
@@ -532,7 +532,7 @@
 
 .sim-contact-sheet img {
     display: block;
-    height: 16rem;
+    height: 18rem;
     width: auto;
 }
 
@@ -659,11 +659,11 @@
 
 @media screen and (max-width: 44.984375em) {
     .sim-module-header img {
-        max-height: 26vh;
+        max-height: 29vh;
     }
 
     .sim-contact-sheet img {
-        height: 8rem;
+        height: 9rem;
     }
 
     .md-typeset details.sim-video[open] video.sim-inline-video {

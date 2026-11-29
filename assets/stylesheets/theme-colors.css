@@ -38,6 +38,7 @@
     --sim-color-forest-green: #145a2f;
     --sim-color-umber: #6b3a00;
     --sim-color-violet: #4a2a8a;
+    --sim-color-alarm-red: #ff3030;
 }
 
 [data-md-color-scheme="vapor"] {
