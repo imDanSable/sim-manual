@@ -1,0 +1,1421 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for SIM, a VCV Rack plugin for modular sequencing.">
+      
+      
+      
+        <link rel="canonical" href="https://imdansable.github.io/sim-manual/modules/groover/">
+      
+      
+        <link rel="prev" href="../gmod/">
+      
+      
+        <link rel="next" href="../mem/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Groover - SIM Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/theme-colors.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#groover" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SIM Manual" class="md-header__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Groover
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light pro"  type="radio" name="__palette" id="__palette_0">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark pro"  type="radio" name="__palette" id="__palette_1">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to vapor"  type="radio" name="__palette" id="__palette_2">
+  
+  <div class="sim-palette-choices" aria-label="Color scheme">
+    <span class="sim-palette-caption">Theme</span>
+    <label class="sim-palette-choice sim-palette-choice--vapor" for="__palette_0">Vapor</label>
+    <label class="sim-palette-choice sim-palette-choice--light" for="__palette_1">Light</label>
+    <label class="sim-palette-choice sim-palette-choice--dark" for="__palette_2">Dark</label>
+  </div>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SIM Manual" class="md-nav__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    SIM Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gmod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gmod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groover
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-learn-how-to-use-this-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to learn how to use this module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-idea-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea: rank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The idea: rank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metric-stratification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric stratification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-scamp-adds-to-barlow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What SCAMP adds to Barlow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groover-processing-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groover processing pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polytail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polytail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spreader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../via/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expanders
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Expanders
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overviews/expanders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaitx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GaitX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../control-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-learn-how-to-use-this-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to learn how to use this module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-idea-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea: rank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The idea: rank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metric-stratification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric stratification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-scamp-adds-to-barlow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What SCAMP adds to Barlow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groover-processing-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groover processing pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="groover">Groover<a class="headerlink" href="#groover" title="Permanent link">&para;</a></h1>
+<!-- AUTO-GENERATED: COMPAT HEADER START -->
+<div class="sim-module-header">
+<a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/vapor/SubX.png#sim-theme-vapor" alt="Sub x with Groover"/></a><a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/light/SubX.png#sim-theme-light" alt="Sub x with Groover"/></a><a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/dark/SubX.png#sim-theme-dark" alt="Sub x with Groover"/></a><img src="../../assets/screenshots/vapor/Groover.png#sim-theme-vapor" alt="Groover"/><img src="../../assets/screenshots/light/Groover.png#sim-theme-light" alt="Groover"/><img src="../../assets/screenshots/dark/Groover.png#sim-theme-dark" alt="Groover"/><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/vapor/GrooverChannel.png#sim-theme-vapor" alt="Groover Channel with Groover"/></a><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/light/GrooverChannel.png#sim-theme-light" alt="Groover Channel with Groover"/></a><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/dark/GrooverChannel.png#sim-theme-dark" alt="Groover Channel with Groover"/></a>
+</div>
+<!-- AUTO-GENERATED: COMPAT HEADER END -->
+
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Groover is a layered, polyphonic rhythm sequencer built on Clarence Barlow's principle of metric
+indispensability: which hits matter most. It breaks any given meter down into a combination of
+twos and threes.</p>
+<p>It creates rhythmic patterns with gates and velocities. You don't set the gates, their lengths and
+velocities directly; you change the rules that create the pattern. The controls let you mold a
+pattern while keeping its character, or transform it completely.</p>
+<p>Groover excels at rhythmic patterns with different subdivisions inside one or more bars: triplets
+over two beats, duplets over three. It gives simple, compound and irregular meters (4/4, 9/2, 7/4)
+their natural accents.</p>
+<h2 id="how-to-learn-how-to-use-this-module">How to learn how to use this module<a class="headerlink" href="#how-to-learn-how-to-use-this-module" title="Permanent link">&para;</a></h2>
+<!-- The author's personal recommendation is intentional. -->
+<!-- vale Google.FirstPerson = NO -->
+<p>Given the nature of the module, I advise diving right in, using the module's rich live visual
+feedback and the in-module <a href="#help">help</a> option to understand the module and its concepts.</p>
+<!-- vale Google.FirstPerson = YES -->
+
+<p>If you hook up an expressive sound module like the
+<a href="https://library.vcvrack.com/AudibleInstruments/Elements">Modal Synthesizer</a> from Audible
+Instruments, you can hear, read, and see what happens when fiddling with the knobs. It is a good
+pick because it really responds well to gates, gate durations, and velocity.</p>
+<!-- Planned here: a video example (manual_video) and a downloadable patch. -->
+
+<h2 id="the-idea-rank">The idea: rank<a class="headerlink" href="#the-idea-rank" title="Permanent link">&para;</a></h2>
+<p>In a meter, not every position plays an equally important role. In a basic 4/4 bar, the first
+beat is of course the most important one. The third divides it
+in half, and the fourth leads back toward the next downbeat.</p>
+<!-- The shared terminology is introduced in the author's voice. -->
+<!-- vale Google.We = NO -->
+<p>Composer Clarence Barlow developed a mathematical way to describe this hierarchy, called
+<em>metric indispensability</em>. In Groover, we simply call it <strong>rank</strong>. Every position receives a
+number: the higher its rank, the more indispensable it is to the meter. The downbeat holds the
+highest rank.</p>
+<!-- vale Google.We = YES -->
+
+<p>For four beats in 4/4, the ranking is <strong>3, 0, 2, 1</strong>:</p>
+<p><img src="../../assets/diagrams/vapor/groover-rank-four-four.svg#sim-theme-vapor" alt="The four beats of 4/4, with ranks 3, 0, 2, and 1. Beat 1 is highest, followed by beats 3, 4, and 2.">
+<img src="../../assets/diagrams/light/groover-rank-four-four.svg#sim-theme-light" alt="The four beats of 4/4, with ranks 3, 0, 2, and 1. Beat 1 is highest, followed by beats 3, 4, and 2.">
+<img src="../../assets/diagrams/dark/groover-rank-four-four.svg#sim-theme-dark" alt="The four beats of 4/4, with ranks 3, 0, 2, and 1. Beat 1 is highest, followed by beats 3, 4, and 2."></p>
+<h3 id="metric-stratification">Metric stratification<a class="headerlink" href="#metric-stratification" title="Permanent link">&para;</a></h3>
+<p>Musical meter is the structural framework of regularly recurring patterns of strong and weak
+beats. Two different meters with six pulses each can group them differently:</p>
+<p><img src="../../assets/diagrams/vapor/groover-metric-stratification.svg#sim-theme-vapor" alt="In 3/4, six eighth-note pulses form three groups of two, ranked 5, 0, 3, 1, 4, 2; in 6/8, they form two groups of three, ranked 5, 0, 2, 4, 1, 3.">
+<img src="../../assets/diagrams/light/groover-metric-stratification.svg#sim-theme-light" alt="In 3/4, six eighth-note pulses form three groups of two, ranked 5, 0, 3, 1, 4, 2; in 6/8, they form two groups of three, ranked 5, 0, 2, 4, 1, 3.">
+<img src="../../assets/diagrams/dark/groover-metric-stratification.svg#sim-theme-dark" alt="In 3/4, six eighth-note pulses form three groups of two, ranked 5, 0, 3, 1, 4, 2; in 6/8, they form two groups of three, ranked 5, 0, 2, 4, 1, 3."></p>
+<p>In <strong>3/4</strong>, six eighth-note pulses form three groups of two (<strong>3 × 2</strong>). In <strong>6/8</strong>, they form
+two groups of three (<strong>2 × 3</strong>). Both contain exactly six pulses, yet their group boundaries
+fall in different places. Their ranks therefore differ.</p>
+<h3 id="what-scamp-adds-to-barlow">What SCAMP adds to Barlow<a class="headerlink" href="#what-scamp-adds-to-barlow" title="Permanent link">&para;</a></h3>
+<p><a href="https://scamp.marcevanstein.com/scamp_extensions.rhythm/scamp_extensions.rhythm.metric_structure.MetricStructure.html">SCAMP</a>
+is not simply a translation of Barlow's formula into Python. It makes at least three distinct
+contributions.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Barlow</th>
+<th>SCAMP / Evanstein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metric representation</td>
+<td>Hierarchical products of prime-number subdivisions</td>
+<td>Explicit nested additive and multiplicative groupings</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Ordered rhythmic strata such as 2 × 3</td>
+<td>Expressions such as (2 + 3 + 2) × 3</td>
+</tr>
+<tr>
+<td>Irregular meter</td>
+<td>Described principally within Barlow's multiplicative, prime-factor framework</td>
+<td>Directly describes additive groups with unequal lengths, including nested combinations</td>
+</tr>
+<tr>
+<td>Indispensability</td>
+<td>Barlow's recursively calculated pulse priorities</td>
+<td>Tree-flattening approach with selectable priority ordering</td>
+</tr>
+<tr>
+<td>Structural analysis</td>
+<td>Stratification and numerical pulse rankings</td>
+<td>MetricStructure additionally exposes beat depths independently of indispensability</td>
+</tr>
+</tbody>
+</table>
+<p>The clearest specific innovation is Evanstein's treatment of unequal-length grouping and the
+ordering of upbeats.</p>
+<p><img src="../../assets/diagrams/vapor/groover-scamp-indispensability.svg#sim-theme-vapor" alt="Barlow-style ranks for five pulses grouped 2 + 3 are 4, 0, 3, 1, 2; SCAMP and Groover use 4, 1, 3, 0, 2. Pulses 2 and 4 exchange ranks.">
+<img src="../../assets/diagrams/light/groover-scamp-indispensability.svg#sim-theme-light" alt="Barlow-style ranks for five pulses grouped 2 + 3 are 4, 0, 3, 1, 2; SCAMP and Groover use 4, 1, 3, 0, 2. Pulses 2 and 4 exchange ranks.">
+<img src="../../assets/diagrams/dark/groover-scamp-indispensability.svg#sim-theme-dark" alt="Barlow-style ranks for five pulses grouped 2 + 3 are 4, 0, 3, 1, 2; SCAMP and Groover use 4, 1, 3, 0, 2. Pulses 2 and 4 exchange ranks."></p>
+<p>Evanstein explains that his default gives priority to the pulse immediately preceding the second
+major group onset, rather than following Barlow's conventional ordering.</p>
+<h2 id="groover-processing-pipeline">Groover processing pipeline<a class="headerlink" href="#groover-processing-pipeline" title="Permanent link">&para;</a></h2>
+<p><img src="../../assets/diagrams/vapor/groover-pipeline.svg#sim-theme-vapor" alt="One 4/4 bar through the five stages. STRUCTURE ranks the four beats 3, 0, 2, 1. TUPLET turns beats 3 and 4 into a triplet. RATCHET splits the lowest-ranked triplet slot into two hits. THINNING rests the lowest-ranked hit. EXPRESSION turns the slots into gates in time, with velocity and length following rank. Dashed arrows show THINNING&#x27;s three positions: before tuplets, after tuplets, and after ratchets, the default. ROTATION and RANDOM act on TUPLET through EXPRESSION.">
+<img src="../../assets/diagrams/light/groover-pipeline.svg#sim-theme-light" alt="One 4/4 bar through the five stages. STRUCTURE ranks the four beats 3, 0, 2, 1. TUPLET turns beats 3 and 4 into a triplet. RATCHET splits the lowest-ranked triplet slot into two hits. THINNING rests the lowest-ranked hit. EXPRESSION turns the slots into gates in time, with velocity and length following rank. Dashed arrows show THINNING&#x27;s three positions: before tuplets, after tuplets, and after ratchets, the default. ROTATION and RANDOM act on TUPLET through EXPRESSION.">
+<img src="../../assets/diagrams/dark/groover-pipeline.svg#sim-theme-dark" alt="One 4/4 bar through the five stages. STRUCTURE ranks the four beats 3, 0, 2, 1. TUPLET turns beats 3 and 4 into a triplet. RATCHET splits the lowest-ranked triplet slot into two hits. THINNING rests the lowest-ranked hit. EXPRESSION turns the slots into gates in time, with velocity and length following rank. Dashed arrows show THINNING&#x27;s three positions: before tuplets, after tuplets, and after ratchets, the default. ROTATION and RANDOM act on TUPLET through EXPRESSION."></p>
+<p>The figure follows one 4/4 bar through the stages, with <a href="#tuplet-slots">Tuplet slots</a> set to
+<code>Included</code>. The bar heights change wherever Groover ranks again.</p>
+<p>Rank doesn't decide whether a slot plays or how loudly. Each stage uses the ranks to apply its
+own rules.</p>
+<ol>
+<li><strong>STRUCTURE</strong> determines the meter, from which the ranking (importance) follows. <span class="sim-control">beats</span>,
+   <span class="sim-control">bars</span>, and <span class="sim-control">rate</span> set the beats and their pulses, and Groover ranks them.</li>
+<li><strong>TUPLET</strong> puts tuplets on groups of 2 or 3, like 3 against 2, 5 against 2, 2 against 3. The
+   lowest-ranked pulse groups get tuplets first, then Groover ranks the new slots.</li>
+<li><strong>RATCHET</strong> splits steps into 2, 3, or 4 hits. It splits the lowest-ranked slots first by
+   default (<a href="#ratchet-priority">Ratchet priority</a>); tuplet slots stay whole unless
+   <a href="#tuplet-slots">Tuplet slots</a> allows them. Groover then ranks the final slots, hits included.</li>
+<li><strong>THINNING</strong> adds rests, least important first, reading the final ranking.
+   <a href="#thinning-position">Thinning position</a> can move it before tuplets or before ratchets.</li>
+<li><strong>EXPRESSION</strong> turns the steps into gates with velocity, duration, and swing. Velocity and
+   duration variation follow the final ranking.</li>
+</ol>
+<p>Across the stages:</p>
+<ul>
+<li><strong>ROTATION</strong> rotates the tuplets, ratchets, rests, and velocities over the pattern: each
+  rotation knob turns the ranking its stage reads.</li>
+<li><strong>RANDOM</strong> adds variation to the stages: <span class="sim-control">skip</span> reads the final ranking, and <span class="sim-control">rnd.</span> shuffles
+  the rankings the stages read.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Coming soon</p>
+<p>The rest of this page is being written.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/popper.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/tippy.umd.min.js"></script>
+      
+        <script src="../../assets/javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

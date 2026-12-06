@@ -1,0 +1,2038 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for SIM, a VCV Rack plugin for modular sequencing.">
+      
+      
+      
+        <link rel="canonical" href="https://imdansable.github.io/sim-manual/modules/phi/">
+      
+      
+        <link rel="prev" href="../mem/">
+      
+      
+        <link rel="next" href="../polytail/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Phi - SIM Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/theme-colors.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phi" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SIM Manual" class="md-header__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light pro"  type="radio" name="__palette" id="__palette_0">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark pro"  type="radio" name="__palette" id="__palette_1">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to vapor"  type="radio" name="__palette" id="__palette_2">
+  
+  <div class="sim-palette-choices" aria-label="Color scheme">
+    <span class="sim-palette-caption">Theme</span>
+    <label class="sim-palette-choice sim-palette-choice--vapor" for="__palette_0">Vapor</label>
+    <label class="sim-palette-choice sim-palette-choice--light" for="__palette_1">Light</label>
+    <label class="sim-palette-choice sim-palette-choice--dark" for="__palette_2">Dark</label>
+  </div>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SIM Manual" class="md-nav__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    SIM Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gmod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gmod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panel-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#driving-phi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driving Phi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Driving Phi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phasor-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasor mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Next">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-mode-with-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock mode with Next
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phasor-mode-with-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasor mode with Next
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hold-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hold mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#poly-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Poly In
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step lights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expander-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expander interactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expander interactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rex-voltage-sequence-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rex voltage-sequence transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inx-voltage-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inx voltage operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modx-voltage-modulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modx voltage modulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gaitx-timing-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaitx timing outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outx-step-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outx step gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polyphony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polyphony
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reset-mode-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset mode (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-next-steps-backward-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative Next steps backward (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gate-duration-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gate duration (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-begin-and-end-phasor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect begin and end (Phasor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rebase-on-reset-phasor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebase on reset (Phasor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polytail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polytail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spreader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../via/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expanders
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Expanders
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overviews/expanders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaitx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GaitX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../control-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panel-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#driving-phi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driving Phi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Driving Phi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phasor-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasor mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Next">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-mode-with-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock mode with Next
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phasor-mode-with-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasor mode with Next
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hold-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hold mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#poly-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Poly In
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step lights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expander-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expander interactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expander interactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rex-voltage-sequence-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rex voltage-sequence transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inx-voltage-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inx voltage operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modx-voltage-modulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modx voltage modulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gaitx-timing-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaitx timing outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outx-step-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outx step gates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polyphony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polyphony
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reset-mode-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset mode (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-next-steps-backward-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative Next steps backward (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gate-duration-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gate duration (Clock)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-begin-and-end-phasor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect begin and end (Phasor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rebase-on-reset-phasor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebase on reset (Phasor)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phi">Phi<a class="headerlink" href="#phi" title="Permanent link">&para;</a></h1>
+<!-- AUTO-GENERATED: COMPAT HEADER START -->
+<div class="sim-module-header">
+<a href="#rex-voltage-sequence-transform" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-rex-voltage-sequence-transform" aria-label="Jump to the Re x interaction with Phi"><img src="../../assets/screenshots/faded/vapor/ReX.png#sim-theme-vapor" alt="Re x with Phi"/></a><a href="#rex-voltage-sequence-transform" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-rex-voltage-sequence-transform" aria-label="Jump to the Re x interaction with Phi"><img src="../../assets/screenshots/faded/light/ReX.png#sim-theme-light" alt="Re x with Phi"/></a><a href="#rex-voltage-sequence-transform" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-rex-voltage-sequence-transform" aria-label="Jump to the Re x interaction with Phi"><img src="../../assets/screenshots/faded/dark/ReX.png#sim-theme-dark" alt="Re x with Phi"/></a><a href="#inx-voltage-operations" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-inx-voltage-operations" aria-label="Jump to the In x interaction with Phi"><img src="../../assets/screenshots/faded/vapor/InX.png#sim-theme-vapor" alt="In x with Phi"/></a><a href="#inx-voltage-operations" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-inx-voltage-operations" aria-label="Jump to the In x interaction with Phi"><img src="../../assets/screenshots/faded/light/InX.png#sim-theme-light" alt="In x with Phi"/></a><a href="#inx-voltage-operations" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-inx-voltage-operations" aria-label="Jump to the In x interaction with Phi"><img src="../../assets/screenshots/faded/dark/InX.png#sim-theme-dark" alt="In x with Phi"/></a><a href="#modx-voltage-modulation" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-modx-voltage-modulation" aria-label="Jump to the Mod x interaction with Phi"><img src="../../assets/screenshots/faded/vapor/ModX.png#sim-theme-vapor" alt="Mod x with Phi"/></a><a href="#modx-voltage-modulation" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-modx-voltage-modulation" aria-label="Jump to the Mod x interaction with Phi"><img src="../../assets/screenshots/faded/light/ModX.png#sim-theme-light" alt="Mod x with Phi"/></a><a href="#modx-voltage-modulation" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-modx-voltage-modulation" aria-label="Jump to the Mod x interaction with Phi"><img src="../../assets/screenshots/faded/dark/ModX.png#sim-theme-dark" alt="Mod x with Phi"/></a><img src="../../assets/screenshots/vapor/Phi.png#sim-theme-vapor" alt="Phi"/><img src="../../assets/screenshots/light/Phi.png#sim-theme-light" alt="Phi"/><img src="../../assets/screenshots/dark/Phi.png#sim-theme-dark" alt="Phi"/><a href="#outx-step-gates" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-outx-step-gates" aria-label="Jump to the Out x interaction with Phi"><img src="../../assets/screenshots/faded/vapor/OutX.png#sim-theme-vapor" alt="Out x with Phi"/></a><a href="#outx-step-gates" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-outx-step-gates" aria-label="Jump to the Out x interaction with Phi"><img src="../../assets/screenshots/faded/light/OutX.png#sim-theme-light" alt="Out x with Phi"/></a><a href="#outx-step-gates" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-outx-step-gates" aria-label="Jump to the Out x interaction with Phi"><img src="../../assets/screenshots/faded/dark/OutX.png#sim-theme-dark" alt="Out x with Phi"/></a><a href="#gaitx-timing-outputs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-gaitx-timing-outputs" aria-label="Jump to the Gait x interaction with Phi"><img src="../../assets/screenshots/faded/vapor/GaitX.png#sim-theme-vapor" alt="Gait x with Phi"/></a><a href="#gaitx-timing-outputs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-gaitx-timing-outputs" aria-label="Jump to the Gait x interaction with Phi"><img src="../../assets/screenshots/faded/light/GaitX.png#sim-theme-light" alt="Gait x with Phi"/></a><a href="#gaitx-timing-outputs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-phi-gaitx-timing-outputs" aria-label="Jump to the Gait x interaction with Phi"><img src="../../assets/screenshots/faded/dark/GaitX.png#sim-theme-dark" alt="Gait x with Phi"/></a>
+</div>
+<!-- AUTO-GENERATED: COMPAT HEADER END -->
+
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Phi is a fully polyphonic sequencer, up to 64 steps, driven by Clock or Phasor. Standalone, it
+sequences the channels of a polyphonic input signal. In T&amp;H mode it passes them through live, so it
+also works as a sequential switch in Clock mode and an addressable selector in Phasor mode, for CV
+or audio.</p>
+<p>Its expanders add per-step and per-channel control over start position, sequence length, glide,
+ratchets, and deliberate or random jumps.</p>
+<p>Individual steps can be overwritten, and subsequences can be inserted.</p>
+<p>Output can be split into per-step or per-subsequence gate signals.</p>
+<h2 id="panel-overview">Panel overview<a class="headerlink" href="#panel-overview" title="Permanent link">&para;</a></h2>
+<p><img src="../../assets/diagrams/vapor/phi-panel-overview.svg#sim-theme-vapor" alt="Phi driver and hold switches, four inputs, step lights, gate duration, Step gate and Main outputs">
+<img src="../../assets/diagrams/light/phi-panel-overview.svg#sim-theme-light" alt="Phi driver and hold switches, four inputs, step lights, gate duration, Step gate and Main outputs">
+<img src="../../assets/diagrams/dark/phi-panel-overview.svg#sim-theme-dark" alt="Phi driver and hold switches, four inputs, step lights, gate duration, Step gate and Main outputs"></p>
+<h2 id="driving-phi">Driving Phi<a class="headerlink" href="#driving-phi" title="Permanent link">&para;</a></h2>
+<p>The <span class="sim-control">drv.</span> switch selects <strong>Clock</strong> or <strong>Phasor</strong> mode.</p>
+<h3 id="clock-mode">Clock mode<a class="headerlink" href="#clock-mode" title="Permanent link">&para;</a></h3>
+<p>Each trigger at <span class="sim-control">drv.</span> advances one step.</p>
+<h3 id="phasor-mode">Phasor mode<a class="headerlink" href="#phasor-mode" title="Permanent link">&para;</a></h3>
+<p>The voltage at <span class="sim-control">drv.</span> sets the position: <code>0–10 V</code> spans the whole sequence.</p>
+<h3 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h3>
+<p><span class="sim-control">drv.</span> sets Phi’s speed in Clock mode, or its position in Phasor mode; <span class="sim-control">next</span> moves the playhead.
+Keeping them apart lets you move the playhead with a separate trigger while timing functions
+continue to follow <span class="sim-control">drv.</span>.</p>
+<h4 id="clock-mode-with-next">Clock mode with Next<a class="headerlink" href="#clock-mode-with-next" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Phi measures the clock speed at <span class="sim-control">drv.</span>.</li>
+<li>A trigger at <span class="sim-control">next</span> advances the playhead.</li>
+<li>Ratchets, glides, relative gate durations and Gait<sup>x</sup> Step Phase follow the measured speed.</li>
+</ul>
+<h4 id="phasor-mode-with-next">Phasor mode with Next<a class="headerlink" href="#phasor-mode-with-next" title="Permanent link">&para;</a></h4>
+<p><span class="sim-control">drv.</span> sets the position, and each trigger at <span class="sim-control">next</span> adds an offset.</p>
+<ul>
+<li>Each <code>10 V / sequence length</code> adds one step to the offset.</li>
+<li>With <a href="#connect-begin-and-end-phasor">Connect begin and end</a> on, 10 V moves one step
+  short of a full round.</li>
+<li>Offsets accumulate until a <span class="sim-control">reset</span> trigger.</li>
+</ul>
+<h2 id="hold-mode">Hold mode<a class="headerlink" href="#hold-mode" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>S&amp;H</strong> captures the current step's voltage when the step begins and holds it until the next step.</li>
+<li><strong>T&amp;H</strong> follows the current step’s voltage continuously, so changes to that voltage reach <span class="sim-control">out</span>
+  immediately.</li>
+</ul>
+<p>After changing <span class="sim-control">drv.</span>, <span class="sim-control">hold</span> or <code>Step count</code>, changing cable or expander connections, or loading a
+patch, the outputs may briefly retain their previous values. In some cases, they update at the next
+step or Reset.</p>
+<h2 id="poly-in">Poly In<a class="headerlink" href="#poly-in" title="Permanent link">&para;</a></h2>
+<p>Each channel of <span class="sim-control">poly in</span> supplies one step of Phi’s base sequence: channel 1 supplies step 1,
+channel 2 supplies step 2, and so on. A four-channel input gives a four-step base sequence.</p>
+<p>Re<sup>x</sup> and In<sup>x</sup> work on this base sequence before Phi plays it. Re<sup>x</sup>
+selects a section; In<sup>x</sup> replaces, adds to, or inserts values. Each works on the result of
+the one to its left; see <a href="../../overviews/expanders/#expander-order">Expander order</a>.</p>
+<p>Every output channel starts from the same base sequence but has its own playhead, so different
+channels can play different steps at the same time. Polyphonic Re<sup>x</sup> and In<sup>x</sup> CV
+can also give each output channel a different selection or voltage.</p>
+<h2 id="step-lights">Step lights<a class="headerlink" href="#step-lights" title="Permanent link">&para;</a></h2>
+<p>The step lights show output channel 1’s current step, after any changes made by expanders:</p>
+<ul>
+<li><strong>White</strong> indicates the current step.</li>
+<li><strong>Yellow</strong> indicates a <a href="#modx-voltage-modulation">Mod<sup>x</sup> random jump</a>.</li>
+<li><strong>Red</strong> indicates a <a href="#modx-voltage-modulation">ratcheted step</a> when Step gate is patched.</li>
+</ul>
+<p>Past step 16, the lights start again from light 1: step 17 lights light 1.</p>
+<h2 id="step-gate">Step gate<a class="headerlink" href="#step-gate" title="Permanent link">&para;</a></h2>
+<p>The step gate output <span class="sim-control">gate</span> goes high on every step change. The signal is 10 V while high and 0 V
+while low.
+The <span class="sim-control">dur.</span> knob sets its duration.</p>
+<p>In Clock mode, the duration can be specified in milliseconds or as a fraction of the clock;
+see <a href="#gate-duration-clock">Gate duration (Clock)</a>. At the default 1 ms setting, the output produces
+short trigger pulses.</p>
+<p>In Phasor mode, <span class="sim-control">dur.</span> sets how much of each step the gate stays high for, from <code>0.1–100%</code>.
+At 50%, it stays high for half the step. Jumps that skip steps produce a single gate.
+Reset produces no gate.</p>
+<h2 id="expander-interactions">Expander interactions<a class="headerlink" href="#expander-interactions" title="Permanent link">&para;</a></h2>
+<h3 id="rex-voltage-sequence-transform">Re<sup>x</sup> voltage-sequence transform<a class="headerlink" href="#rex-voltage-sequence-transform" title="Permanent link">&para;</a></h3>
+<p>Re<sup>x</sup> gives Phi a movable window onto its polyphonic sequence.</p>
+<!-- more -->
+
+<p>Polyphonic Start and Length CV give each output channel its own start position and length within
+the sequence that reaches Re<sup>x</sup>.</p>
+<p>See the <a href="../rex/#compatibility">Re<sup>x</sup> compatibility page</a> for its supported chain placement.</p>
+<h3 id="inx-voltage-operations">In<sup>x</sup> voltage operations<a class="headerlink" href="#inx-voltage-operations" title="Permanent link">&para;</a></h3>
+<p>In<sup>x</sup> edits Phi's sequence by replacing, adding to, or inserting voltage steps.</p>
+<!-- more -->
+
+<p>In<sup>x</sup> works on the <em>intermediate sequence</em>: the <span class="sim-control">poly in</span> sequence after any Re<sup>x</sup>
+to its left; see <a href="../../overviews/expanders/#expander-order">Expander order</a>.</p>
+<p>In <strong>Overwrite</strong> mode, each connected port replaces the voltage of the corresponding intermediate
+step: port 1 replaces step 1, port 2 replaces step 2, and so on. A disconnected port leaves its step
+unchanged, and a port past the end of the sequence does nothing.</p>
+<p>A mono cable gives every output channel the same voltage. A polyphonic cable gives each output
+channel the corresponding cable channel; when the cable has fewer channels than the output, the
+missing ones count as 0 V. Overwrite replaces steps but never adds any, so it needs a sequence on
+<span class="sim-control">poly in</span>.</p>
+<p>In <strong>Add</strong> mode, In<sup>x</sup> works like Overwrite, but sums the voltages.</p>
+<p>In <strong>Insert</strong> mode, each connected port inserts its channels as new steps before the corresponding
+intermediate step: port 1 before step 1, port 2 before step 2, and so on. All channels of a
+polyphonic cable become consecutive steps of the one sequence that every output channel shares.
+Ports past the end of the sequence add their steps after it.
+Without a sequence on <span class="sim-control">poly in</span>, the connected ports alone form the sequence. The result is limited to
+<a href="#step-count">Step count</a> steps. Clock and Phasor use that new length, and the
+<a href="#step-lights">step lights</a> follow it.</p>
+<p>See the <a href="../inx/#compatibility">In<sup>x</sup> compatibility page</a> for its supported chain placement.</p>
+<h3 id="modx-voltage-modulation">Mod<sup>x</sup> voltage modulation<a class="headerlink" href="#modx-voltage-modulation" title="Permanent link">&para;</a></h3>
+<p>Mod<sup>x</sup> adds random jumps, ratchets, and glide to Phi's sequence.</p>
+<!-- more -->
+
+<p><strong>Randomness</strong> <span class="sim-control">rnd.</span> sets the chance that the current step is replaced by a random step of the sequence. The
+picked step lights yellow; see <a href="#step-lights">Step lights</a>.</p>
+<p><strong>Repetitions</strong> <span class="sim-control">reps.</span> divides a step’s gate into evenly spaced ratchets. Phi divides the input
+voltage by 0.625 V and rounds down, with a minimum of one ratchet. The full 10 V gives 16 ratchets.
+A ratcheted step lights red; see <a href="#step-lights">Step lights</a>. <strong>Repetition duration</strong>
+<span class="sim-control">dur.</span> sets how long each ratchet stays high, as a share of its repetition, with a short minimum.</p>
+<p>The <span class="sim-control">glide</span> knob sets how long <span class="sim-control">out</span> takes to glide to a new step, from 0–100% of the step.
+The glide shape knob <span class="sim-control">shape</span> bends the glide from <code>-1</code> through linear at <code>0</code> to <code>1</code>. A glide starts
+from the voltage <span class="sim-control">out</span> has at that moment.</p>
+<p>The <span class="sim-control">rnd.</span> and glide CV inputs are polyphonic and expect <code>0–10 V</code>. With a cable connected, the
+corresponding knob works as an attenuator.</p>
+<p>All three CV inputs work per step. A mono cable applies to every step; a polyphonic cable gives
+step 1 its channel 1, step 2 its channel 2, and so on, and a missing channel counts as 0 V. With
+<a href="#step-count">Step count</a> above 16, the 16 channels repeat for each block of 16 steps: steps 1, 17,
+33 and 49 all use channel 1.</p>
+<p>In Clock mode, Phi measures the interval between two <span class="sim-control">drv.</span> triggers to time ratchets and glides.
+It keeps measuring on steps unaffected by Mod<sup>x</sup>.</p>
+<p>In Phasor mode, Phi treats entry into the first half of a step as forward movement and entry into
+the second half as reverse movement. Glides and ratchets follow that direction.</p>
+<p>See the <a href="../modx/#compatibility">Mod<sup>x</sup> compatibility page</a> for its controls and placement.</p>
+<h3 id="gaitx-timing-outputs">Gait<sup>x</sup> timing outputs<a class="headerlink" href="#gaitx-timing-outputs" title="Permanent link">&para;</a></h3>
+<p>Gait<sup>x</sup> outputs an End of Cycle trigger, Phi's current step, and the phase within it.</p>
+<!-- more -->
+
+<ul>
+<li><strong>End of Cycle</strong> <span class="sim-control">eoc</span> sends a trigger when a channel wraps from the last step to the
+  first, or backward from the first to the last. Reset and a change in sequence length send no
+  trigger.</li>
+<li><strong>Step Phase</strong> (ramp symbol) rises from 0 V to 10 V through the current step, also when the
+  position moves backward. In Clock mode, it stays at 0 V until Phi has measured the clock between two
+  <span class="sim-control">drv.</span> edges, and it holds 10 V when the next edge comes late.</li>
+<li><strong>Current Step</strong> (staircase symbol) sends the current step as a voltage, step 1 at 0 V. With the
+  default <code>10 V × step / max(range, length)</code> mapping, each step adds 10 V / <a href="#step-count">Step count</a>
+  (<code>0.625 V</code> at the default 16). The other mappings spread 10 V over the channel's sequence length after
+  Re<sup>x</sup> and In<sup>x</sup>; see the <a href="../gaitx/#context-menu">Gait<sup>x</sup> context menu</a>.</li>
+</ul>
+<p>Each output has one channel per Phi output channel.</p>
+<p>See the <a href="../gaitx/#compatibility">Gait<sup>x</sup> compatibility page</a> for its outputs, mappings, and placement.</p>
+<h3 id="outx-step-gates">Out<sup>x</sup> step gates<a class="headerlink" href="#outx-step-gates" title="Permanent link">&para;</a></h3>
+<p>Out<sup>x</sup> routes Phi's final step gates to separate destinations. It can route individual
+gates and normalled ranges, or remove those gates from the <span class="sim-control">gate</span> output.</p>
+<!-- more -->
+
+<p>Each Out<sup>x</sup> covers 16 steps: the one next to Phi takes steps 1–16, the next one 17–32,
+and so on, up to four for 64 steps; see <a href="#step-count">Step count</a>. Out<sup>x</sup> sends the current
+step's gate, ratchets included, to the jack with that step's number.</p>
+<ul>
+<li><span class="sim-control">nrm.</span> in <code>Normalled</code> mode, the default: a step without a patched jack goes to the next patched
+  jack after it.</li>
+<li><span class="sim-control">nrm.</span> in <code>Individual</code> mode: each step goes only to its own jack.</li>
+<li><span class="sim-control">cut</span> in <code>Copy</code> mode, the default, leaves <span class="sim-control">gate</span> unchanged. In <code>Cut</code> mode, the gates
+  Out<sup>x</sup> sends are removed from <span class="sim-control">gate</span>.</li>
+</ul>
+<p>Each patched jack has one channel per Phi output channel, high only while that channel's current step
+goes there. Out<sup>x</sup> follows the current step, not a Mod<sup>x</sup> random pick.</p>
+<h2 id="polyphony">Polyphony<a class="headerlink" href="#polyphony" title="Permanent link">&para;</a></h2>
+<p>Phi outputs as many channels as <span class="sim-control">drv.</span> or <span class="sim-control">next</span> has, whichever is more. A mono <span class="sim-control">drv.</span> or <span class="sim-control">next</span>
+cable drives every channel. Each channel picks its own step from the one shared <span class="sim-control">poly in</span> sequence.
+When a polyphonic <span class="sim-control">drv.</span> has fewer channels than <span class="sim-control">next</span>, the extra channels get no <span class="sim-control">drv.</span> signal.</p>
+<h2 id="context-menu">Context menu<a class="headerlink" href="#context-menu" title="Permanent link">&para;</a></h2>
+<h3 id="control-rate">Control rate<a class="headerlink" href="#control-rate" title="Permanent link">&para;</a></h3>
+<p>Trades control response for CPU; see <a href="../../control-rate/">Control rate</a>.</p>
+<h3 id="step-count">Step count<a class="headerlink" href="#step-count" title="Permanent link">&para;</a></h3>
+<p>16 (default), 32, 48 or 64. Sets the number of steps. Steps beyond 16 come from In<sup>x</sup> in
+<a href="#inx-voltage-operations">Insert mode</a>, which adds new steps, or from a
+<a href="#rex-voltage-sequence-transform">Re<sup>x</sup></a>, by repeating a sequence.</p>
+<h3 id="reset-mode-clock">Reset mode (Clock)<a class="headerlink" href="#reset-mode-clock" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Instant</code> (default): a <span class="sim-control">reset</span> trigger moves every channel to step 1 at once. <span class="sim-control">drv.</span> and <span class="sim-control">next</span>
+  are ignored for the next 1 ms.</li>
+<li><code>Next clock</code>: each channel holds its step until the first <span class="sim-control">drv.</span> trigger at least 1 ms after
+  <span class="sim-control">reset</span>, which moves it to step 1.</li>
+</ul>
+<h3 id="negative-next-steps-backward-clock">Negative Next steps backward (Clock)<a class="headerlink" href="#negative-next-steps-backward-clock" title="Permanent link">&para;</a></h3>
+<p>A negative trigger on <span class="sim-control">next</span> moves one step backward.</p>
+<h3 id="gate-duration-clock">Gate duration (Clock)<a class="headerlink" href="#gate-duration-clock" title="Permanent link">&para;</a></h3>
+<p>Selects the units for <span class="sim-control">dur.</span>:</p>
+<ul>
+<li><code>Milliseconds</code>, the default: <code>1–1000 ms</code>.</li>
+<li><code>Fraction of clock</code>: <code>0.1–100%</code> of the <span class="sim-control">drv.</span> clock, also when <span class="sim-control">next</span> advances. Phi measures the
+  clock between two <span class="sim-control">drv.</span> triggers.</li>
+</ul>
+<h3 id="connect-begin-and-end-phasor">Connect begin and end (Phasor)<a class="headerlink" href="#connect-begin-and-end-phasor" title="Permanent link">&para;</a></h3>
+<p>When on, 10 V at <span class="sim-control">drv.</span> selects the end of the last step. When off, 10 V at <span class="sim-control">drv.</span> selects the start
+of step 1, like 0 V. For <span class="sim-control">next</span>, see <a href="#phasor-mode-with-next">Phasor mode with Next</a>.</p>
+<h3 id="rebase-on-reset-phasor">Rebase on reset (Phasor)<a class="headerlink" href="#rebase-on-reset-phasor" title="Permanent link">&para;</a></h3>
+<p>A <span class="sim-control">reset</span> trigger makes the current <span class="sim-control">drv.</span> position step 1.</p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><span class="sim-control">poly in</span> provides at most 16 sequence steps. Re<sup>x</sup> and In<sup>x</sup> <strong>Insert</strong> can
+  extend the sequence up to <a href="#step-count">Step count</a>.</li>
+</ul>
+<!-- AUTO-GENERATED: COMPAT PREVIEWS START -->
+<section class="sim-module-previews" hidden="hidden">
+<div class="sim-contact-sheet-preview" id="sim-interaction-preview-phi-rex-voltage-sequence-transform">
+<div class="sim-contact-sheet-preview-heading">Re<sup>x</sup> voltage-sequence transform</div>
+<p>Re<sup>x</sup> gives Phi a movable window onto its polyphonic sequence.</p>
+</div>
+<div class="sim-contact-sheet-preview" id="sim-interaction-preview-phi-inx-voltage-operations">
+<div class="sim-contact-sheet-preview-heading">In<sup>x</sup> voltage operations</div>
+<p>In<sup>x</sup> edits Phi's sequence by replacing, adding to, or inserting voltage steps.</p>
+</div>
+<div class="sim-contact-sheet-preview" id="sim-interaction-preview-phi-modx-voltage-modulation">
+<div class="sim-contact-sheet-preview-heading">Mod<sup>x</sup> voltage modulation</div>
+<p>Mod<sup>x</sup> adds random jumps, ratchets, and glide to Phi's sequence.</p>
+</div>
+<div class="sim-contact-sheet-preview" id="sim-interaction-preview-phi-outx-step-gates">
+<div class="sim-contact-sheet-preview-heading">Out<sup>x</sup> step gates</div>
+<p>Out<sup>x</sup> routes Phi's final step gates to separate destinations. It can route individual
+gates and normalled ranges, or remove those gates from the <span class="sim-control">gate</span> output.</p>
+</div>
+<div class="sim-contact-sheet-preview" id="sim-interaction-preview-phi-gaitx-timing-outputs">
+<div class="sim-contact-sheet-preview-heading">Gait<sup>x</sup> timing outputs</div>
+<p>Gait<sup>x</sup> outputs an End of Cycle trigger, Phi's current step, and the phase within it.</p>
+</div>
+</section>
+<!-- AUTO-GENERATED: COMPAT PREVIEWS END -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/popper.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/tippy.umd.min.js"></script>
+      
+        <script src="../../assets/javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>
