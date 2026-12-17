@@ -602,6 +602,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#similar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-polytail-differs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Polytail differs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1111,6 +1139,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#similar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-polytail-differs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How Polytail differs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1173,6 +1229,19 @@
 <div class="sim-module-header"><img alt="Polytail" src="../../assets/screenshots/vapor/Polytail.png#sim-theme-vapor" /><img alt="Polytail" src="../../assets/screenshots/light/Polytail.png#sim-theme-light" /><img alt="Polytail" src="../../assets/screenshots/dark/Polytail.png#sim-theme-dark" /></div>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <p>Polytail allows you to play overlapping notes on polyphonic sound generators by using a new channel for each gate, pitch and CV combination.</p>
+<details class="note">
+<summary>Similar modules</summary>
+<h3 id="similar">Similar<a class="headerlink" href="#similar" title="Permanent link">&para;</a></h3>
+<ul>
+<li>One mono sequence — <a href="https://library.vcvrack.com/GrandeModular/Tails">Grande Tails</a> and <a href="https://library.vcvrack.com/DanTSynth/PCycl">DanT PCycl</a></li>
+<li>Multiple mono sequences — <a href="https://library.vcvrack.com/Venom/SpreadMerge">Venom Spread Merge</a></li>
+<li>Mono or polyphonic sequences — <a href="https://library.vcvrack.com/GrandeModular/Tails4">Grande Tails4</a> and <a href="https://library.vcvrack.com/Bogaudio/Bogaudio-Assign">Bogaudio ASSIGN</a></li>
+<li>Combine unison with overlapping releases — <a href="https://library.vcvrack.com/SurgeXTRack/SurgeXTUnisonHelper">Surge XT UnisonHelper</a> + <a href="https://library.vcvrack.com/SurgeXTRack/SurgeXTUnisonHelperCVExpander">CV Expander</a></li>
+</ul>
+<h3 id="how-polytail-differs">How Polytail differs<a class="headerlink" href="#how-polytail-differs" title="Permanent link">&para;</a></h3>
+<p>Polytail can track pitch and CV until the next gate rise, so you can vary unison detune during release.
+Spread Merge’s T&amp;H mode stops tracking when the gate falls.</p>
+</details>
 <h2 id="operation">Operation<a class="headerlink" href="#operation" title="Permanent link">&para;</a></h2>
 <p><span class="sim-control">tails</span> sets how many output channels each input channel cycles through.</p>
 <p>On each gate rise:</p>
@@ -1208,38 +1277,6 @@
 <p><code>Interleaved (ABABAB)</code>: alternates between input channels. Above 16 channels, every input channel keeps at least one output.</p>
 </li>
 </ul>
-<details class="note">
-<summary>How it differs from Tails and Tails4</summary>
-<p><a href="https://github.com/dbgrande/GrandeModular#tails">Tails</a> handles one pitch/gate pair; <a href="https://github.com/dbgrande/GrandeModular#tails4">Tails4</a> handles up to four. Polytail handles mono and polyphonic inputs automatically.</p>
-<p>Polytail also provides:</p>
-<ul>
-<li>
-<p>Eight additional CV signals alongside pitch and gate.</p>
-</li>
-<li>
-<p>Up to 16 tails per input channel, within the 16-channel output limit. Tails and Tails4 allow up to five.</p>
-</li>
-<li>
-<p>Grouped or interleaved output channels.</p>
-</li>
-</ul>
-<p>Tails and Tails4 also include a VCA; Tails4 includes Resplit.</p>
-</details>
-<details class="note">
-<summary>How it differs from Venom Spread Merge</summary>
-<p><a href="https://github.com/DaveBenham/VenomModules/blob/main/doc/PolyphonyManagement.md#spread-merge">Spread Merge</a> takes separate mono gate/CV pairs. Polytail takes polyphonic inputs directly and shares mono inputs automatically.</p>
-<ul>
-<li>
-<p>Polytail carries V/Oct and eight CV signals. Spread Merge carries one CV signal per source, with expanders for additional signals.</p>
-</li>
-<li>
-<p>Polytail can track pitch and CV until the next gate rise. Spread Merge’s T&amp;H mode stops tracking when the gate falls.</p>
-</li>
-<li>
-<p>Polytail offers timing tolerance and interleaved channel order.</p>
-</li>
-</ul>
-</details>
 
 
 
