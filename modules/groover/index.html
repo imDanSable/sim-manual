@@ -1336,6 +1336,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Factory presets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accents-in-factory-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accents in factory presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1412,6 +1429,34 @@
     
   
     Mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MFT
   
 
     
@@ -2758,6 +2803,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Factory presets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#accents-in-factory-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accents in factory presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2828,6 +2890,11 @@
 
 
 <h1 id="groover">Groover<a class="headerlink" href="#groover" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">AI-assisted draft</p>
+<p>Parts of this page are written by AI. My apologies if they don’t read naturally.
+Expect human updates in the future.</p>
+</div>
 <!-- AUTO-GENERATED: COMPAT HEADER START -->
 <div class="sim-module-header">
 <a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/vapor/SubX.png#sim-theme-vapor" alt="Sub x with Groover"/></a><a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/light/SubX.png#sim-theme-light" alt="Sub x with Groover"/></a><a href="#subx-expander-for-lcd-cvs" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-subx-expander-for-lcd-cvs" aria-label="Jump to the Sub x interaction with Groover"><img src="../../assets/screenshots/faded/dark/SubX.png#sim-theme-dark" alt="Sub x with Groover"/></a><img src="../../assets/screenshots/vapor/Groover.png#sim-theme-vapor" alt="Groover"/><img src="../../assets/screenshots/light/Groover.png#sim-theme-light" alt="Groover"/><img src="../../assets/screenshots/dark/Groover.png#sim-theme-dark" alt="Groover"/><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/vapor/GrooverChannel.png#sim-theme-vapor" alt="Groover Channel with Groover"/></a><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/light/GrooverChannel.png#sim-theme-light" alt="Groover Channel with Groover"/></a><a href="#groover-channel-gates-velocity-and-duration-per-channel" class="sim-module-preview-link"  data-sim-preview-id="sim-interaction-preview-groover-groover-channel-gates-velocity-and-duration-per-channel" aria-label="Jump to the Groover Channel interaction with Groover"><img src="../../assets/screenshots/faded/dark/GrooverChannel.png#sim-theme-dark" alt="Groover Channel with Groover"/></a>
@@ -3461,6 +3528,8 @@ appears on its <a href="#groover-channel-gates-velocity-and-duration-per-channel
 <li><code>Initialize channel</code>: restore the selected channel's default settings.</li>
 </ul>
 <p>These actions leave channel names, solos and mutes unchanged.</p>
+<p>You can MIDI-map each channel number separately. For MIDI feedback, the selected channel reads
+<code>On</code> and all others read <code>Off</code>.</p>
 <h3 id="solo-and-mute">Solo and mute<a class="headerlink" href="#solo-and-mute" title="Permanent link">&para;</a></h3>
 <p>Use <span class="sim-control">S</span> and <span class="sim-control">M</span> to solo or mute one or more channels.</p>
 <p>While any active channel is soloed, only soloed channels play—even if they are also muted. When no
@@ -3523,9 +3592,118 @@ its mapping under <code>Current Step voltage</code> in the context menu. See the
 under <code>Preset</code> → <code>Factory presets</code> in the context menu.</p>
 <p>Each preset sets the channel names and polyphony for the rhythm's instrumental parts. The suffix
 <code>· 5 ch</code>, for example, indicates a five-channel rhythm.</p>
-<p>Presets marked <code>(Groover accents)</code> use Groover's own accents rather than accents specified by the
-source.</p>
 <p>Loading a preset leaves <a href="#solo-and-mute">solo and mute</a> unchanged.</p>
+<h3 id="accents-in-factory-presets">Accents in factory presets<a class="headerlink" href="#accents-in-factory-presets" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>(Groover accents)</code> means the source gives no accents. Groover supplies any variation in
+  <a href="#expression">velocity</a>.</li>
+<li><code>(mixed accents)</code> means some channels follow the source's <abbr title="The complete composed structure of [bars] × [beats] beats, including every slot and rest.">pattern</abbr> of stronger and weaker
+  <abbr title="One of the final slots a ratchet splits a slot into. A hit can still be skipped.">hits</abbr>. Groover supplies any velocity variation on the other channels.</li>
+<li>Presets without either label follow the source's accents on all channels, with four
+  exceptions. In Bongo bell, Swing band, Swing ride and Waltz, the source distinguishes levels
+  between instruments only. Groover supplies any variation within each part.</li>
+</ul>
+<details class="note">
+<summary>Which channels follow the source in mixed presets?</summary>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Channel number and name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agbadza</td>
+<td>4 Kidi</td>
+</tr>
+<tr>
+<td>Cha-cha-chá timbales</td>
+<td>2 TimbaLow</td>
+</tr>
+<tr>
+<td>Guaguancó</td>
+<td>3 SalOpen</td>
+</tr>
+<tr>
+<td>Mambo, montuno ⁄ mambo section</td>
+<td>2 TimbBell, 5 Conga, 7 Guiro</td>
+</tr>
+<tr>
+<td>Son montuno, conjunto</td>
+<td>5 Conga</td>
+</tr>
+<tr>
+<td>Karsilama</td>
+<td>2 Tek</td>
+</tr>
+<tr>
+<td>Maqsum, percussion ensemble</td>
+<td>4 Riq, 5 Daf</td>
+</tr>
+<tr>
+<td>Sa'idi, tabl baladi with darbuka and riq</td>
+<td>3 Darbuka, 4 Riq</td>
+</tr>
+<tr>
+<td>Lesnoto</td>
+<td>2 Pulse</td>
+</tr>
+<tr>
+<td>Lesnoto with tapan</td>
+<td>3 Darbuka</td>
+</tr>
+<tr>
+<td>Ruchenitsa</td>
+<td>3 Darbuka</td>
+</tr>
+<tr>
+<td>Samba (drum kit with tamborim and surdo)</td>
+<td>1 CloHiHat, 5 Surdo</td>
+</tr>
+<tr>
+<td>Samba-reggae</td>
+<td>5 Snare</td>
+</tr>
+<tr>
+<td>Alegrías ensemble</td>
+<td>1 PalmComp</td>
+</tr>
+<tr>
+<td>Bulerías ensemble</td>
+<td>1 PalmComp</td>
+</tr>
+<tr>
+<td>Jig, session</td>
+<td>1 Bodhran</td>
+</tr>
+<tr>
+<td>New Orleans second line (son clave with second-line snare accents)</td>
+<td>1 Snare</td>
+</tr>
+<tr>
+<td>One drop (both presets)</td>
+<td>1 CloHiHat</td>
+</tr>
+<tr>
+<td>Funk groove with ghost notes</td>
+<td>2 Snare</td>
+</tr>
+<tr>
+<td>Funky Drummer main groove</td>
+<td>3 Snare</td>
+</tr>
+<tr>
+<td>Purdie shuffle</td>
+<td>3 Snare</td>
+</tr>
+<tr>
+<td>Cumbia ensemble</td>
+<td>4 TambHead, 5 Alegre</td>
+</tr>
+</tbody>
+</table>
+</details>
 <h2 id="patch-ideas">Patch ideas<a class="headerlink" href="#patch-ideas" title="Permanent link">&para;</a></h2>
 <p>Soon…</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
@@ -3539,7 +3717,6 @@ source.</p>
 <li>With a shortened <abbr title="The span of the pattern selected by [start] and [length] in whole beats, repeated during playback. It can wrap across the pattern's end. At [start] 0% and [length] 100% it is the whole pattern.">playback loop</abbr>, <code>Rank</code> or group swing can pull a <abbr title="A high interval of the gate output.">gate</abbr> from beyond the <abbr title="Short for playback loop. The span of the pattern selected by [start] and [length] in whole beats, repeated during playback. It can wrap across the pattern's end. At [start] 0% and [length] 100% it is the whole pattern.">loop</abbr>
   into its last <abbr title="Groover's clock unit: each [clock] trigger advances one beat. [beats] sets the beats per bar, and [rate] divides each beat into equal pulses. Tuplets and ratchets change how that time is divided into slots; the number of beats stays the same.">beat</abbr>.</li>
 <li>A polyphonic clock channel that disappears and returns while high misses its first trigger.</li>
-<li>Except for <span class="sim-control">S</span> and <span class="sim-control">M</span>, parameter names in MIDI mapping do not include channel numbers.</li>
 </ul>
 <h3 id="score-notation">Score notation<a class="headerlink" href="#score-notation" title="Permanent link">&para;</a></h3>
 <ul>

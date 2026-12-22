@@ -1,0 +1,1948 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for SIM, a VCV Rack plugin for modular sequencing.">
+      
+      
+      
+        <link rel="canonical" href="https://imdansable.github.io/sim-manual/modules/mft/">
+      
+      
+        <link rel="prev" href="../mem/">
+      
+      
+        <link rel="next" href="../phi/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>MFT - SIM Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/theme-colors.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/manual.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mft" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SIM Manual" class="md-header__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MFT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="vapor" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light pro"  type="radio" name="__palette" id="__palette_0">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark pro"  type="radio" name="__palette" id="__palette_1">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to vapor"  type="radio" name="__palette" id="__palette_2">
+  
+  <div class="sim-palette-choices" aria-label="Color scheme">
+    <span class="sim-palette-caption">Theme</span>
+    <label class="sim-palette-choice sim-palette-choice--vapor" for="__palette_0">Vapor</label>
+    <label class="sim-palette-choice sim-palette-choice--light" for="__palette_1">Light</label>
+    <label class="sim-palette-choice sim-palette-choice--dark" for="__palette_2">Dark</label>
+  </div>
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SIM Manual" class="md-nav__button md-logo" aria-label="SIM Manual" data-md-component="logo">
+      
+  <img src="../../assets/sim-logo.svg" alt="logo">
+
+    </a>
+    SIM Manual
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coerce6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coerce6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gmod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gmod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MFT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panel-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-twister-auto-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Twister (auto-connect)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-twisters-manual-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple Twisters &amp; manual ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-and-when-read-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How and when Read works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bank-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bank synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-mapping-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic mapping workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gesture-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gesture behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patch reload &amp; hardware mismatches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CV output (satellites)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CV output (satellites)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#voltage-scaling-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voltage scaling &amp; behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Display
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Display">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limitations &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-midi-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware &amp; MIDI constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cc-collisions-ambiguous-cc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CC collisions &amp; Ambiguous CC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-timing-edge-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync &amp; timing edge cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polytail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polytail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spreader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../via/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expanders
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Expanders
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overviews/expanders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaitx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GaitX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../control-rate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panel-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-twister-auto-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Twister (auto-connect)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-twisters-manual-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple Twisters &amp; manual ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-and-when-read-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How and when Read works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bank-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bank synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-mapping-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic mapping workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gesture-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gesture behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patch reload &amp; hardware mismatches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#satellites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CV output (satellites)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CV output (satellites)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#voltage-scaling-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voltage scaling &amp; behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Display
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Display">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations &amp; troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limitations &amp; troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-midi-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware &amp; MIDI constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cc-collisions-ambiguous-cc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CC collisions &amp; Ambiguous CC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sync-timing-edge-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sync &amp; timing edge cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mft">MFT<a class="headerlink" href="#mft" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">AI-assisted draft</p>
+<p>This page is largely written by AI. My apologies if it doesn’t read naturally.
+Expect human updates in the future.</p>
+</div>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>MFT integrates the DJ TechTools MIDI Fighter Twister into VCV Rack and reads its configuration over
+MIDI, so most of your hardware settings carry over. Use it for:</p>
+<ul>
+<li>bidirectional mappings across all banks,</li>
+<li>quick access to all CV outputs,</li>
+<li>live assignments and values on your phone via a configurable Web Display.</li>
+</ul>
+<h2 id="panel-overview">Panel overview<a class="headerlink" href="#panel-overview" title="Permanent link">&para;</a></h2>
+<p><img src="../../assets/diagrams/vapor/mft-panel-overview.svg#sim-theme-vapor" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls">
+<img src="../../assets/diagrams/light/mft-panel-overview.svg#sim-theme-light" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls">
+<img src="../../assets/diagrams/dark/mft-panel-overview.svg#sim-theme-dark" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls"></p>
+<ul>
+<li><strong>MIDI &amp; sync.</strong> Use the <span class="sim-control">midi in</span> and <span class="sim-control">midi out</span> port selectors, the circular refresh button
+  (↻) to re-read the hardware, and the <span class="sim-control">bank</span> row to select a bank. On a 4-bank Twister, only
+  banks 1–4 are available.</li>
+<li><strong>Status bar.</strong> Displays readiness, assignment state, or an issue count with an exclamation
+  mark. Click the count to step through blocked assignments or restore conflicts on the active bank.</li>
+<li><strong>4×4 encoder grid.</strong> Mirrors the Twister layout, including each knob’s resting RGB color
+  strip (approximate) and top detent LED. Each circle splits into a left half for normal turn
+  (↻) and a right half for shifted turn (⇧) or press (●). Amber indicates an assigned gesture.
+  A ring marks the selected knob and an underline marks the selected gesture.</li>
+<li><strong>Gesture rows &amp; controls.</strong> Three rows beside the grid list the selected knob’s turn, shift,
+  and press states (<code>Free</code>, <code>Off</code>, <code>Ambig CC</code>, <code>Bank key</code>, or the mapped parameter), with
+  the hardware switch action shown underneath. Below are <span class="sim-control">learn</span>, <span class="sim-control">clear</span>, and <span class="sim-control">next free</span>.</li>
+</ul>
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<h3 id="single-twister-auto-connect">Single Twister (auto-connect)<a class="headerlink" href="#single-twister-auto-connect" title="Permanent link">&para;</a></h3>
+<p>Add MFT with your Twister connected. When Rack sees a single Twister on the selected MIDI
+driver, MFT automatically opens both ports, reads the hardware settings, and selects bank 1.
+Wait for 1 to light up in <span class="sim-control">bank</span> before turning knobs.</p>
+<h3 id="multiple-twisters-manual-ports">Multiple Twisters &amp; manual ports<a class="headerlink" href="#multiple-twisters-manual-ports" title="Permanent link">&para;</a></h3>
+<p>When MFT cannot isolate a single Twister or you’re running multiple units, select the matching
+device under both <span class="sim-control">midi in</span> and <span class="sim-control">midi out</span>. Each port selector includes a <code>Driver</code> menu that
+triggers discovery on that port. MFT reads the hardware as soon as both ports open.
+Duplicated or pasted MFT instances start unmapped with no ports selected.</p>
+<h3 id="how-and-when-read-works">How and when Read works<a class="headerlink" href="#how-and-when-read-works" title="Permanent link">&para;</a></h3>
+<p>MFT automatically reads the Twister on initial connection, on patch load, and when Rack detects
+a USB disconnect followed by a reconnect. Click the refresh button (↻) next to the MIDI
+selectors to force a manual read and return to the last active bank whenever you:</p>
+<ul>
+<li>Change settings in the Twister Utility.</li>
+<li>Encounter <code>Invalid read</code> or <code>Read timed out</code> (verify both MIDI ports first).</li>
+<li>Reconnect a Twister whose MIDI port stayed open during the disconnect.</li>
+</ul>
+<h3 id="bank-synchronization">Bank synchronization<a class="headerlink" href="#bank-synchronization" title="Permanent link">&para;</a></h3>
+<p>Bank selection is bidirectional. The <span class="sim-control">bank</span> row follows hardware bank switches, and clicking a
+bank in Rack or choosing it from the context menu’s <code>Bank</code> submenu switches the Twister.
+Holding a hardware bank button for a temporary bank jump follows your release back to the
+previous bank unless you switch banks from Rack during the hold.</p>
+<h2 id="mapping">Mapping<a class="headerlink" href="#mapping" title="Permanent link">&para;</a></h2>
+<h3 id="basic-mapping-workflow">Basic mapping workflow<a class="headerlink" href="#basic-mapping-workflow" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Select a bank in <span class="sim-control">bank</span> or on the Twister.</li>
+<li>Select a knob and gesture by clicking the left half (↻) or right half (⇧/●) of a circle,
+   or by clicking one of the three gesture rows. Confirm the status bar shows <code>Ready</code>,
+   <code>Ready - CC toggle</code>, or <code>Toggle - input only</code>.</li>
+<li>Click <span class="sim-control">learn</span> (the button pulses and changes to <span class="sim-control">stop</span>), then click any bounded Rack
+   parameter. Its current value is preserved.</li>
+<li>Continue clicking parameters to map sequentially, or stop learning with <span class="sim-control">stop</span>, <code>Esc</code>,
+   clicking empty space, or switching banks.</li>
+</ol>
+<p>Mapped Rack parameters display a purple square. Right-click the control to see its bank,
+knob, and gesture next to <code>Unmap</code>.</p>
+<ul>
+<li><strong>Batch mapping.</strong> Right-click MFT and set <code>Auto-advance</code> to <code>Skip assigned</code> (default),
+  <code>Overwrite assigned</code>, or <code>Disabled</code>. Advance modes skip unsupported gestures and stop at
+  the end of the bank. Click <span class="sim-control">next free</span> to jump to the next available knob for the current
+  gesture (wraps around the bank).</li>
+<li><strong>Taking over mappings.</strong> Clicking an already-mapped parameter displays <code>Click to replace</code>
+  (for MFT’s own mappings) or <code>Existing Rack mapping</code> (for another mapper). Click again after
+  the warning appears to transfer control.</li>
+<li><strong>Clearing mappings.</strong> Select a gesture and click <span class="sim-control">clear</span>, or delete the target module.
+  To clear a mapping before syncing or on a bank the Twister no longer has, select the knob and
+  gesture row, then right-click MFT and choose the bank-specific clear entry, such as
+  <code>Clear press 16 in bank 2</code>.</li>
+</ul>
+<h3 id="gesture-behavior">Gesture behavior<a class="headerlink" href="#gesture-behavior" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Turn (↻).</strong> MFT syncs the LED ring on learn, read, and bank return, and applies incoming
+  turns immediately. For stepped controls such as mode switches, the LED ring snaps to Rack’s
+  actual step once you stop turning.</li>
+<li><strong>Shift (⇧).</strong> Supported on knobs set to <code>Shift hold</code> or <code>Shift toggle</code> in the Twister
+  Utility. Pressing or releasing the switch alone leaves both parameters unchanged. With
+  <code>Shift toggle</code>, the Twister retains the active layer per bank. If you turn off shift switch
+  messages in the Utility, MFT maps the shifted turn using the switch’s CC on the shift channel
+  (click refresh after changing).</li>
+<li><span id="press"></span><strong>Press—CC Toggle (●).</strong> Sends max on and min off and persists across bank changes.
+  <code>Ready - CC toggle</code> provides two-way sync using 50% of the parameter’s range as the on/off
+  threshold. <code>Toggle - input only</code> indicates one-way control when sending feedback could
+  collide with another control or reserved system address.</li>
+<li><strong>Press—CC Hold (●).</strong> Sends max while held and min on release. Switching banks while
+  holding drops the old bank’s parameter to min and ignores the release on the new bank.
+  Clearing or replacing a mapping mid-hold leaves the old parameter at its current value.</li>
+</ul>
+<h3 id="patch-reload-hardware-mismatches">Patch reload &amp; hardware mismatches<a class="headerlink" href="#patch-reload-hardware-mismatches" title="Permanent link">&para;</a></h3>
+<p>Patches save all bank assignments, MIDI port selections, the last active bank, and context
+menu preferences. On load, MFT reads the Twister and switches to the saved bank (falling back
+to bank 1 if unavailable). If your Twister’s OS device name changes, MFT still reconnects
+automatically as long as it is the only Twister on the saved driver. MFT preserves missing
+devices or drivers if you re-save. Selecting <code>None</code> keeps a port disconnected.</p>
+<p>Before sync completes, <code>Saved</code> marks stored gestures on the grid. A dash on the right half
+indicates neither gesture is saved, or both are saved across different banks. When the connected
+Twister’s current configuration does not match the loaded patch, MFT flags the discrepancy.</p>
+<table>
+<thead>
+<tr>
+<th>Status / Issue</th>
+<th>Cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Changed - clear map</code></td>
+<td>A gesture’s MIDI channel or CC changed, or a press switched between <code>CC Hold</code> and <code>CC Toggle</code>. Switching between <code>Shift hold</code> and <code>Shift toggle</code> keeps the mapping if the channel and CC match.</td>
+<td>Restore the original Twister Utility settings and click refresh, or click <span class="sim-control">clear</span> and re-learn the gesture.</td>
+</tr>
+<tr>
+<td><code>Bank unavailable</code></td>
+<td>The patch has mappings on banks 5–8, but the connected Twister is configured for 4 banks.</td>
+<td>Use the context menu to clear assignments on the missing banks, or switch the Twister back to 8-bank mode and refresh.</td>
+</tr>
+<tr>
+<td><code>Restore conflict</code></td>
+<td>Another mapper already claimed the target Rack parameter before MFT restored it.</td>
+<td>Click the issue count or check the context menu to inspect affected banks. Re-learn the parameter to take it over, or clear the entry. Re-saving the patch keeps only successful mappings.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="satellites">CV output (satellites)<a class="headerlink" href="#satellites" title="Permanent link">&para;</a></h2>
+<p>Add <strong>MFT Bank</strong> or <strong>MFT Poly</strong> anywhere in your patch to output CV directly from the Twister.
+When using multiple MFT modules, link each satellite via <code>Home</code> in its context menu.</p>
+<ul>
+<li><strong>MFT Bank.</strong> 16 mono outputs for a single selectable bank. Click the display to pick banks
+  1–8. Knobs 1–8 run down the left column, and knobs 9–16 run down the right.</li>
+<li><strong>MFT Poly.</strong> 8 polyphonic outputs (banks 1–8 top to bottom), with channels 1–16 carrying
+  knobs 1–16. On 4-bank units, banks 5–8 output 0 V.</li>
+</ul>
+<p>Right-click a satellite to choose its <code>Gesture</code> (<code>Turn</code> by default, <code>Shift</code>, or <code>Press</code>).
+Use two satellites on the same bank to patch <code>Turn</code> and <code>Shift</code> simultaneously. Bank and
+gesture choices support Rack Undo/Redo even before linking to a home. The display dims while
+unlinked.</p>
+<h3 id="voltage-scaling-behavior">Voltage scaling &amp; behavior<a class="headerlink" href="#voltage-scaling-behavior" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Turn / Shift.</strong> Follows each knob’s per-bank center detent setting. The range is 0–10 V
+  with detent off or −5 V to +5 V with detent on (CC values 63 and 64 both output exactly 0 V).</li>
+<li><strong>Press.</strong> Outputs 10 V for an active CC Hold or CC Toggle, and 0 V otherwise. Shift
+  switches do not output press gates.</li>
+<li><strong>Independent of Rack mappings.</strong> Knobs output full 128-step CV whether mapped or unmapped,
+  even if mapped to a stepped switch. Editing the switch in Rack leaves the CV unchanged. CV
+  still works if a hardware change blocked a saved mapping, provided the gesture itself is
+  valid and unambiguous.</li>
+<li><strong>State &amp; bypass.</strong> While linked, MFT caches last-played values per bank across bank
+  switches. Outputs initialize to 0 V on initial link, disconnect, or fresh read. Bypassing the
+  home MFT mutes satellite outputs. Taking MFT out of bypass restores cached turn values.</li>
+</ul>
+<h2 id="web-display">Web Display<a class="headerlink" href="#web-display" title="Permanent link">&para;</a></h2>
+<p>Because the Twister has no built-in screen, MFT includes a lightweight HTTP server so you can
+park a phone, tablet, or secondary display beside the hardware. The grid mirrors the active
+bank in real time, displaying the turn value in large type alongside press (●), shift (⇧),
+hardware warnings, and restore conflicts, even if a knob has no turn assigned.</p>
+<h3 id="network-setup">Network setup<a class="headerlink" href="#network-setup" title="Permanent link">&para;</a></h3>
+<p>Right-click MFT and open <code>Display</code> → <code>Network</code>.</p>
+<ol>
+<li><strong>Host IP.</strong> Use <code>This computer (127.0.0.1)</code> for a local browser, your Rack computer’s LAN
+   IP for a phone or tablet on the same private network, or <code>All IPv4 interfaces (0.0.0.0)</code> to
+   bind every IPv4 interface. Use <code>Copy URL</code> for the matching network.</li>
+<li><strong>Port.</strong> Leave blank for automatic assignment starting at 18744, or specify a port
+   (1–65535). With multiple MFT modules, leaving the port blank gives each instance its own URL.</li>
+<li>Choose <code>Start sharing</code>. Open <code>Display</code> → <code>Network</code> again to view the address or choose
+   <code>Copy URL</code>, then open the address in your browser. Connecting does not trigger a hardware
+   re-read.</li>
+</ol>
+<p>MFT accepts up to 8 concurrent browser clients. If the connection drops, the page clears the
+grid and retries. The patch saves network settings and sharing state. MFT retries every 2
+seconds if the saved IP or port is busy. Click <code>Stop sharing</code> before changing the IP or port.</p>
+<p><strong>Security.</strong> The Web Display serves unencrypted, read-only HTTP with no authentication. Use
+it only on trusted networks, and only open patches from trusted sources. A saved patch can
+start sharing on <code>0.0.0.0</code>.</p>
+<h3 id="layout-options">Layout options<a class="headerlink" href="#layout-options" title="Permanent link">&para;</a></h3>
+<p>The patch saves all display preferences under <code>Display</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Labels</code></td>
+<td>Choose <code>Module and parameter</code> (default), <code>Module</code>, or <code>Parameter</code> for smaller screens.</td>
+</tr>
+<tr>
+<td><code>All caps</code></td>
+<td>Displays all text in uppercase, including units. Leave off to distinguish mV from MV.</td>
+</tr>
+<tr>
+<td><code>Units</code></td>
+<td>On by default. Turn off to save space.</td>
+</tr>
+<tr>
+<td><code>Press and shift values</code></td>
+<td>Shows live values beside ● and ⇧ assignments.</td>
+</tr>
+<tr>
+<td><code>Knob colour</code></td>
+<td>Displays each knob’s resting RGB color strip (approximate and static during press or shift).</td>
+</tr>
+<tr>
+<td><code>Truncate</code></td>
+<td>Choose <code>Off</code> (default) or 1–8 characters per field (module, parameter, value, unit).</td>
+</tr>
+<tr>
+<td><code>Decimal places</code></td>
+<td>Choose <code>Off</code> (Rack native), <code>0</code>, or <code>1</code>–<code>3</code> (default <code>2</code>). MFT applies this before truncation and leaves switch labels untouched.</td>
+</tr>
+<tr>
+<td><code>Top bar</code></td>
+<td>Shows the active bank and symbol key on the page. The browser tab always shows the bank.</td>
+</tr>
+<tr>
+<td><code>Theme</code></td>
+<td>Choose <code>Dark</code> (default) or <code>Light</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations-troubleshooting">Limitations &amp; troubleshooting<a class="headerlink" href="#limitations-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="hardware-midi-constraints">Hardware &amp; MIDI constraints<a class="headerlink" href="#hardware-midi-constraints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Bounded parameters only.</strong> MFT only maps parameters with a finite minimum and maximum
+  (<code>Need bounded param</code>).</li>
+<li><strong>Absolute CCs for turns.</strong> Both normal and shifted turns require absolute MIDI CC messages.</li>
+<li><strong>Bank switches must send 127.</strong> A press on a velocity-dependent bank switch can be
+  misinterpreted as a release.</li>
+<li><strong>System channel CC 64–101.</strong> MFT blocks these CCs for CC Toggle assignments. Assign the
+  switch to a different MIDI channel in the Twister Utility and refresh.</li>
+<li><strong>Non-mappable presses.</strong> Switches marked <code>Bank selector</code>, <code>Shift switch</code>, and
+  <code>Unsupported press</code> cannot be assigned as press gestures. Turns on the same knob remain usable.</li>
+</ul>
+<h3 id="cc-collisions-ambiguous-cc">CC collisions &amp; Ambiguous CC<a class="headerlink" href="#cc-collisions-ambiguous-cc" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Shared shifted CCs.</strong> If two knobs share a channel and CC on their shifted turn, MFT
+  marks both <code>Ambiguous CC</code> and disables them. Their normal turns still work if distinct.
+  Because a moving knob can ignore ring updates, editing another knob’s normal assignment in
+  Rack while turning a colliding shifted knob triggers a follow-up ring sync once you stop
+  turning. Assign distinct shift channels or CCs in the Utility and refresh.</li>
+<li><strong>Cross-bank feedback collisions.</strong> MFT blocks a turn with <code>Ambiguous CC</code> if its LED ring
+  updates would collide with a switch (including a CC Hold or shift switch in a hidden bank)
+  or incompatible control. Similarly, if a turn in another bank shares a CC Toggle’s channel
+  and CC, MFT blocks the turn so ring updates cannot flip the toggle.</li>
+<li><strong>Ambiguous CC with no bank lit.</strong> A turn or shift switch shares a CC with a bank-change
+  message, making the active bank uncertain. Switch banks on the Twister or click refresh to
+  recover, then resolve the conflict in the Twister Utility.</li>
+</ul>
+<h3 id="sync-timing-edge-cases">Sync &amp; timing edge cases<a class="headerlink" href="#sync-timing-edge-cases" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Knob vs. mouse priority.</strong> Turning a hardware knob while editing the same parameter in
+  Rack gives the hardware turn priority.</li>
+<li><strong>Hands off during Rack bank switches.</strong> The Twister does not confirm bank commands or tag
+  outgoing MIDI with a bank ID. Release knobs before switching banks from Rack so late messages
+  do not hit matching CCs in the new bank.</li>
+<li><strong>Cross-bank shared CC Toggle timing.</strong> Two banks can share a channel and CC for separate
+  toggles, but the Twister applies updates to both. After returning to a bank, wait for the
+  switch LED to sync before pressing so the hardware sends the expected on/off transition.</li>
+<li><strong>Stuck CC Hold on lost bank.</strong> If MFT loses bank tracking while a CC Hold knob is pressed,
+  the Rack parameter and satellite <code>Press</code> gate can remain high. Lower the parameter in Rack,
+  or re-sync and press and release the knob on its assigned bank. Satellite gates drop
+  automatically once MFT confirms a different bank.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/popper.min.js"></script>
+      
+        <script src="../../assets/javascripts/vendor/tippy.umd.min.js"></script>
+      
+        <script src="../../assets/javascripts/manual.js"></script>
+      
+    
+  </body>
+</html>

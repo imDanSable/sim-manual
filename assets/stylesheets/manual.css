@@ -356,6 +356,21 @@
     --md-footer-bg-color--dark: #000000;
 }
 
+[data-md-color-scheme="default"] .md-content__inner {
+    --md-typeset-a-color: var(--sim-color-deep-teal);
+}
+
+[data-md-color-scheme="slate"] .md-content__inner {
+    --md-typeset-a-color: var(--sim-color-cyan);
+}
+
+:is([data-md-color-scheme="default"], [data-md-color-scheme="slate"])
+    .md-content__inner a:not(.headerlink):is(:hover, :focus-visible) {
+    color: var(--md-typeset-a-color);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
 /* Standalone bracketed panel labels render as control chips. */
 .md-typeset .sim-control {
     display: inline-block;
@@ -561,6 +576,15 @@
     display: block;
     height: 18rem;
     width: auto;
+}
+
+/* Groover leads the picker on its own row. */
+.sim-contact-sheet-link[data-sim-preview-id="sim-summary-preview-groover"] {
+    flex-basis: 100%;
+}
+
+.sim-contact-sheet-link[data-sim-preview-id="sim-summary-preview-groover"] img {
+    margin-inline: auto;
 }
 
 .md-typeset video.sim-inline-video {
