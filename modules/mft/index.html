@@ -672,17 +672,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#gesture-behavior" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gesture behavior
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1437,17 +1426,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#gesture-behavior" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gesture behavior
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1612,22 +1590,19 @@ MIDI, so most of your hardware settings carry over. Use it for:</p>
 <li>live assignments and values on your phone via a configurable Web Display.</li>
 </ul>
 <h2 id="panel-overview">Panel overview<a class="headerlink" href="#panel-overview" title="Permanent link">&para;</a></h2>
-<p><img src="../../assets/diagrams/vapor/mft-panel-overview.svg#sim-theme-vapor" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls">
-<img src="../../assets/diagrams/light/mft-panel-overview.svg#sim-theme-light" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls">
-<img src="../../assets/diagrams/dark/mft-panel-overview.svg#sim-theme-dark" alt="MFT’s MIDI selectors, active bank, selected knob, turn and secondary gesture halves, detent LED, knob color strip, and assignment controls"></p>
+<p><img src="../../assets/diagrams/vapor/mft-panel-overview.svg#sim-theme-vapor" alt="MFT’s MIDI selectors, active bank, selected knob and gesture, turn arc, shift and press in the middle of a knob, detent LED, knob color strip, gesture rows and assignment controls, with a legend of the gesture glyphs: turn, turn with detent, shift hold, shift toggle, CC hold and CC toggle">
+<img src="../../assets/diagrams/light/mft-panel-overview.svg#sim-theme-light" alt="MFT’s MIDI selectors, active bank, selected knob and gesture, turn arc, shift and press in the middle of a knob, detent LED, knob color strip, gesture rows and assignment controls, with a legend of the gesture glyphs: turn, turn with detent, shift hold, shift toggle, CC hold and CC toggle">
+<img src="../../assets/diagrams/dark/mft-panel-overview.svg#sim-theme-dark" alt="MFT’s MIDI selectors, active bank, selected knob and gesture, turn arc, shift and press in the middle of a knob, detent LED, knob color strip, gesture rows and assignment controls, with a legend of the gesture glyphs: turn, turn with detent, shift hold, shift toggle, CC hold and CC toggle"></p>
 <ul>
 <li><strong>MIDI &amp; sync.</strong> Use the <span class="sim-control">midi in</span> and <span class="sim-control">midi out</span> port selectors, the circular refresh button
   (↻) to re-read the hardware, and the <span class="sim-control">bank</span> row to select a bank. On a 4-bank Twister, only
   banks 1–4 are available.</li>
-<li><strong>Status bar.</strong> Displays readiness, assignment state, or an issue count with an exclamation
-  mark. Click the count to step through blocked assignments or restore conflicts on the active bank.</li>
-<li><strong>4×4 encoder grid.</strong> Mirrors the Twister layout, including each knob’s resting RGB color
-  strip (approximate) and top detent LED. Each circle splits into a left half for normal turn
-  (↻) and a right half for shifted turn (⇧) or press (●). Amber indicates an assigned gesture.
-  A ring marks the selected knob and an underline marks the selected gesture.</li>
-<li><strong>Gesture rows &amp; controls.</strong> Three rows beside the grid list the selected knob’s turn, shift,
-  and press states (<code>Free</code>, <code>Off</code>, <code>Ambig CC</code>, <code>Bank key</code>, or the mapped parameter), with
-  the hardware switch action shown underneath. Below are <span class="sim-control">learn</span>, <span class="sim-control">clear</span>, and <span class="sim-control">next free</span>.</li>
+<li><strong>Status bar.</strong> Displays readiness, assignment state, and a red issue count. Click the
+  count to step through the issues.</li>
+<li><strong>Controls.</strong> Two rows beside the grid show the selected knob’s turn and its press or
+  shifted turn (<code>Free</code>, <code>Off</code>, <code>Ambig CC</code>, <code>Bank key</code>, or the mapped parameter). Hover over
+  a knob or row to see the switch setting. Below are buttons for the <span class="sim-control">learn</span>, <span class="sim-control">clear</span>,
+  and <span class="sim-control">next free</span> actions.</li>
 </ul>
 <h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <h3 id="single-twister-auto-connect">Single Twister (auto-connect)<a class="headerlink" href="#single-twister-auto-connect" title="Permanent link">&para;</a></h3>
@@ -1649,21 +1624,15 @@ selectors to force a manual read and return to the last active bank whenever you
 <li>Reconnect a Twister whose MIDI port stayed open during the disconnect.</li>
 </ul>
 <h3 id="bank-synchronization">Bank synchronization<a class="headerlink" href="#bank-synchronization" title="Permanent link">&para;</a></h3>
-<p>Bank selection is bidirectional. The <span class="sim-control">bank</span> row follows hardware bank switches, and clicking a
-bank in Rack or choosing it from the context menu’s <code>Bank</code> submenu switches the Twister.
-Holding a hardware bank button for a temporary bank jump follows your release back to the
-previous bank unless you switch banks from Rack during the hold.</p>
+<p>Bank selection is bidirectional. Switch banks on the Twister or click a number in the
+bank picker.</p>
 <h2 id="mapping">Mapping<a class="headerlink" href="#mapping" title="Permanent link">&para;</a></h2>
 <h3 id="basic-mapping-workflow">Basic mapping workflow<a class="headerlink" href="#basic-mapping-workflow" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Select a bank in <span class="sim-control">bank</span> or on the Twister.</li>
-<li>Select a knob and gesture by clicking the left half (↻) or right half (⇧/●) of a circle,
-   or by clicking one of the three gesture rows. Confirm the status bar shows <code>Ready</code>,
-   <code>Ready - CC toggle</code>, or <code>Toggle - input only</code>.</li>
-<li>Click <span class="sim-control">learn</span> (the button pulses and changes to <span class="sim-control">stop</span>), then click any bounded Rack
-   parameter. Its current value is preserved.</li>
-<li>Continue clicking parameters to map sequentially, or stop learning with <span class="sim-control">stop</span>, <code>Esc</code>,
-   clicking empty space, or switching banks.</li>
+<li>Select a bank.</li>
+<li>Double click the region of the knob that you want to map or use the <span class="sim-control">learn</span> button.</li>
+<li>While the selection pulses, click a Rack parameter you want to map.</li>
+<li>Continue clicking parameters to map sequentially.</li>
 </ol>
 <p>Mapped Rack parameters display a purple square. Right-click the control to see its bank,
 knob, and gesture next to <code>Unmap</code>.</p>
@@ -1675,28 +1644,7 @@ knob, and gesture next to <code>Unmap</code>.</p>
 <li><strong>Taking over mappings.</strong> Clicking an already-mapped parameter displays <code>Click to replace</code>
   (for MFT’s own mappings) or <code>Existing Rack mapping</code> (for another mapper). Click again after
   the warning appears to transfer control.</li>
-<li><strong>Clearing mappings.</strong> Select a gesture and click <span class="sim-control">clear</span>, or delete the target module.
-  To clear a mapping before syncing or on a bank the Twister no longer has, select the knob and
-  gesture row, then right-click MFT and choose the bank-specific clear entry, such as
-  <code>Clear press 16 in bank 2</code>.</li>
-</ul>
-<h3 id="gesture-behavior">Gesture behavior<a class="headerlink" href="#gesture-behavior" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Turn (↻).</strong> MFT syncs the LED ring on learn, read, and bank return, and applies incoming
-  turns immediately. For stepped controls such as mode switches, the LED ring snaps to Rack’s
-  actual step once you stop turning.</li>
-<li><strong>Shift (⇧).</strong> Supported on knobs set to <code>Shift hold</code> or <code>Shift toggle</code> in the Twister
-  Utility. Pressing or releasing the switch alone leaves both parameters unchanged. With
-  <code>Shift toggle</code>, the Twister retains the active layer per bank. If you turn off shift switch
-  messages in the Utility, MFT maps the shifted turn using the switch’s CC on the shift channel
-  (click refresh after changing).</li>
-<li><span id="press"></span><strong>Press—CC Toggle (●).</strong> Sends max on and min off and persists across bank changes.
-  <code>Ready - CC toggle</code> provides two-way sync using 50% of the parameter’s range as the on/off
-  threshold. <code>Toggle - input only</code> indicates one-way control when sending feedback could
-  collide with another control or reserved system address.</li>
-<li><strong>Press—CC Hold (●).</strong> Sends max while held and min on release. Switching banks while
-  holding drops the old bank’s parameter to min and ignores the release on the new bank.
-  Clearing or replacing a mapping mid-hold leaves the old parameter at its current value.</li>
+<li><strong>Clearing mappings.</strong> Select a gesture and click <span class="sim-control">clear</span>.</li>
 </ul>
 <h3 id="patch-reload-hardware-mismatches">Patch reload &amp; hardware mismatches<a class="headerlink" href="#patch-reload-hardware-mismatches" title="Permanent link">&para;</a></h3>
 <p>Patches save all bank assignments, MIDI port selections, the last active bank, and context
@@ -1704,9 +1652,8 @@ menu preferences. On load, MFT reads the Twister and switches to the saved bank 
 to bank 1 if unavailable). If your Twister’s OS device name changes, MFT still reconnects
 automatically as long as it is the only Twister on the saved driver. MFT preserves missing
 devices or drivers if you re-save. Selecting <code>None</code> keeps a port disconnected.</p>
-<p>Before sync completes, <code>Saved</code> marks stored gestures on the grid. A dash on the right half
-indicates neither gesture is saved, or both are saved across different banks. When the connected
-Twister’s current configuration does not match the loaded patch, MFT flags the discrepancy.</p>
+<p>When the connected Twister’s current configuration does not match the loaded patch, MFT
+flags the discrepancy.</p>
 <table>
 <thead>
 <tr>
@@ -1763,8 +1710,18 @@ unlinked.</p>
 <h2 id="web-display">Web Display<a class="headerlink" href="#web-display" title="Permanent link">&para;</a></h2>
 <p>Because the Twister has no built-in screen, MFT includes a lightweight HTTP server so you can
 park a phone, tablet, or secondary display beside the hardware. The grid mirrors the active
-bank in real time, displaying the turn value in large type alongside press (●), shift (⇧),
-hardware warnings, and restore conflicts, even if a knob has no turn assigned.</p>
+bank in real time. Tap anywhere to toggle full screen.</p>
+<details class="example">
+<summary>Six Web Display layouts</summary>
+<div class="grid" style="gap: .9rem; line-height: 0" markdown>
+<p><a href="../../assets/figures/mft-web-modules.webp"><img alt="Dark grid with module names, parameter names and turn values." loading="lazy" src="../../assets/figures/mft-web-modules.webp" /></a></p>
+<p><a href="../../assets/figures/mft-web-parameters.webp"><img alt="Light grid with large parameter names and values." loading="lazy" src="../../assets/figures/mft-web-parameters.webp" /></a></p>
+<p><a href="../../assets/figures/mft-web-bars.webp"><img alt="Blue turn bars with uppercase labels and a different colour strip on each row." loading="lazy" src="../../assets/figures/mft-web-bars.webp" /></a></p>
+<p><a href="../../assets/figures/mft-web-gestures.webp"><img alt="Four symbols distinguish CC hold, CC toggle, Shift hold and Shift toggle." loading="lazy" src="../../assets/figures/mft-web-gestures.webp" /></a></p>
+<p><a href="../../assets/figures/mft-web-values.webp"><img alt="Turn labels stay visible alongside switch states and orange shifted readings." loading="lazy" src="../../assets/figures/mft-web-values.webp" /></a></p>
+<p><a href="../../assets/figures/mft-web-full.webp"><img alt="Turn and shift bars, readings, press states, glyphs and the top bar together." loading="lazy" src="../../assets/figures/mft-web-full.webp" /></a></p>
+</div>
+</details>
 <h3 id="network-setup">Network setup<a class="headerlink" href="#network-setup" title="Permanent link">&para;</a></h3>
 <p>Right-click MFT and open <code>Display</code> → <code>Network</code>.</p>
 <ol>
@@ -1777,14 +1734,15 @@ hardware warnings, and restore conflicts, even if a knob has no turn assigned.</
    <code>Copy URL</code>, then open the address in your browser. Connecting does not trigger a hardware
    re-read.</li>
 </ol>
-<p>MFT accepts up to 8 concurrent browser clients. If the connection drops, the page clears the
-grid and retries. The patch saves network settings and sharing state. MFT retries every 2
-seconds if the saved IP or port is busy. Click <code>Stop sharing</code> before changing the IP or port.</p>
+<p>The patch saves network settings and sharing state. MFT retries every 2 seconds if the
+saved IP or port is busy. Click <code>Stop sharing</code> before changing the IP or port.</p>
 <p><strong>Security.</strong> The Web Display serves unencrypted, read-only HTTP with no authentication. Use
 it only on trusted networks, and only open patches from trusted sources. A saved patch can
 start sharing on <code>0.0.0.0</code>.</p>
 <h3 id="layout-options">Layout options<a class="headerlink" href="#layout-options" title="Permanent link">&para;</a></h3>
-<p>The patch saves all display preferences under <code>Display</code>.</p>
+<p>The patch saves all display preferences under <code>Display</code>. Choose <code>Save as default</code> to reuse
+this layout in new MFT modules.</p>
+<p><code>Rotation display</code> lets you show turns and shifted turns as numbers, bars or both.</p>
 <table>
 <thead>
 <tr>
@@ -1806,8 +1764,8 @@ start sharing on <code>0.0.0.0</code>.</p>
 <td>On by default. Turn off to save space.</td>
 </tr>
 <tr>
-<td><code>Press and shift values</code></td>
-<td>Shows live values beside ● and ⇧ assignments.</td>
+<td><code>Press and shift</code></td>
+<td>By default, <code>Labels</code> and <code>Glyphs</code> are on and <code>Values</code> is off. Turning off both <code>Labels</code> and <code>Values</code> shows only turns and disables <code>Glyphs</code>.</td>
 </tr>
 <tr>
 <td><code>Knob colour</code></td>
@@ -1869,10 +1827,10 @@ start sharing on <code>0.0.0.0</code>.</p>
 <li><strong>Cross-bank shared CC Toggle timing.</strong> Two banks can share a channel and CC for separate
   toggles, but the Twister applies updates to both. After returning to a bank, wait for the
   switch LED to sync before pressing so the hardware sends the expected on/off transition.</li>
-<li><strong>Stuck CC Hold on lost bank.</strong> If MFT loses bank tracking while a CC Hold knob is pressed,
-  the Rack parameter and satellite <code>Press</code> gate can remain high. Lower the parameter in Rack,
-  or re-sync and press and release the knob on its assigned bank. Satellite gates drop
-  automatically once MFT confirms a different bank.</li>
+<li><span id="press"></span><strong>Stuck CC Hold on lost bank.</strong> If MFT loses bank tracking while
+  a CC Hold knob is pressed, the Rack parameter and satellite <code>Press</code> gate can remain high.
+  Lower the parameter in Rack, or re-sync and press and release the knob on its assigned bank.
+  Satellite gates drop automatically once MFT confirms a different bank.</li>
 </ul>
 
 
