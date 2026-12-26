@@ -119,3 +119,10 @@ function initializeManualContactPreviews() {
 
 document$.subscribe(initializeManualVideos);
 document$.subscribe(initializeManualContactPreviews);
+
+document$.subscribe(() => {
+    // Give each image its own lightbox so arrows and swipes cannot change slides.
+    document.querySelectorAll("a.glightbox").forEach((link, index) => {
+        link.dataset.gallery = String(index);
+    });
+});
