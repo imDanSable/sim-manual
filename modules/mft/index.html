@@ -679,6 +679,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reset-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset switches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -723,6 +734,29 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#displays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Displays
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Displays">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#web-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -745,11 +779,16 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
           <li class="md-nav__item">
-  <a href="#layout-options" class="md-nav__link">
+  <a href="#rack-display" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layout options
+        Rack Display
       
     </span>
   </a>
@@ -789,6 +828,17 @@
     <span class="md-ellipsis">
       
         CC collisions &amp; Ambiguous CC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#display-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display limits
       
     </span>
   </a>
@@ -1433,6 +1483,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#reset-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset switches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#patch-reload-hardware-mismatches" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1477,6 +1538,29 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#displays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Displays
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Displays">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#web-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1499,11 +1583,16 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
           <li class="md-nav__item">
-  <a href="#layout-options" class="md-nav__link">
+  <a href="#rack-display" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layout options
+        Rack Display
       
     </span>
   </a>
@@ -1543,6 +1632,17 @@
     <span class="md-ellipsis">
       
         CC collisions &amp; Ambiguous CC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#display-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display limits
       
     </span>
   </a>
@@ -1653,6 +1753,47 @@ knob, and gesture next to <code>Unmap</code>.</p>
   the warning appears to transfer control.</li>
 <li><strong>Clearing mappings.</strong> Select a gesture and click <span class="sim-control">clear</span>.</li>
 </ul>
+<h3 id="reset-switches">Reset switches<a class="headerlink" href="#reset-switches" title="Permanent link">¶</a></h3>
+<p>A knob set to Reset or Inverted Reset (<code>Inv reset</code> in the tooltip) sends its reset value on the
+press and again on the release. MFT plays both as turns. Turning while the knob is held is a
+temporary change: the release resets it, along with any edit made in Rack meanwhile. The value
+comes from the Twister, not from the parameter’s default in Rack.</p>
+<table>
+<thead>
+<tr>
+<th>Switch action</th>
+<th>Detent off</th>
+<th>Detent on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reset</td>
+<td>Minimum (CC 0)</td>
+<td>Just below center (CC 63)</td>
+</tr>
+<tr>
+<td>Inverted Reset</td>
+<td>Maximum (CC 127)</td>
+<td>Just below center (CC 63)</td>
+</tr>
+</tbody>
+</table>
+<p>With a detent, a mapped parameter lands at 63/127 of its range. Stepped parameters then round to
+the nearest step.</p>
+<ul>
+<li><strong>Optional press.</strong> The press also works like a CC Hold. Map it to a second parameter, or leave
+  it unassigned to use only the reset.</li>
+<li><strong>Releasing in another bank.</strong> The release follows the bank that is active at that moment. If
+  the knob is a reset there, its parameter jumps, whatever its switch does in the bank where the
+  press began. Even a tap on a CC Hold bank selector does this. Changing banks alone resets
+  nothing. To avoid the jump, release before switching banks or use another switch action for that
+  knob in the new bank.</li>
+<li><strong>Resets that select a bank.</strong> A CC Hold, CC Toggle or reset switch on the system channel selects
+  a bank directly with CC 0–3 on a 4-bank Twister or CC 0–7 on an 8-bank one. If that switch is a
+  reset, its own turn is unavailable (<code>Ambiguous CC</code>), because the reset arrives before the bank
+  changes. Use CC Hold for bank selectors to keep the turn.</li>
+</ul>
 <h3 id="patch-reload-hardware-mismatches">Patch reload &amp; hardware mismatches<a class="headerlink" href="#patch-reload-hardware-mismatches" title="Permanent link">¶</a></h3>
 <p>Patches save all bank assignments, MIDI port selections, the last active bank, and context
 menu preferences. On load, MFT reads the Twister and switches to the saved bank (falling back
@@ -1672,7 +1813,7 @@ flags the discrepancy.</p>
 <tbody>
 <tr>
 <td><code>Changed - clear map</code></td>
-<td>A gesture’s MIDI channel or CC changed, or a press switched between <code>CC Hold</code> and <code>CC Toggle</code>. Switching between <code>Shift hold</code> and <code>Shift toggle</code> keeps the mapping if the channel and CC match.</td>
+<td>A gesture’s MIDI channel or CC changed, or a press switched between <code>CC Toggle</code> and <code>CC Hold</code> or a reset. Switching between <code>CC Hold</code> and a reset, or between <code>Shift hold</code> and <code>Shift toggle</code>, keeps the mapping if the channel and CC match.</td>
 <td>Restore the original Twister Utility settings and click refresh, or click <span class="sim-control">clear</span> and re-learn the gesture.</td>
 </tr>
 <tr>
@@ -1703,8 +1844,9 @@ unlinked.</p>
 <h3 id="voltage-scaling-behavior">Voltage scaling &amp; behavior<a class="headerlink" href="#voltage-scaling-behavior" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Turn / Shift.</strong> Follows each knob’s per-bank center detent setting. The range is 0–10 V
-  with detent off or −5 V to +5 V with detent on (CC values 63 and 64 both output exactly 0 V).</li>
-<li><strong>Press.</strong> Outputs 10 V for an active CC Hold or CC Toggle, and 0 V otherwise. Shift
+  with detent off or −5 V to +5 V with detent on (CC values 63 and 64 both output exactly 0 V).
+  A <a href="#reset-switches">reset</a> outputs 0 V, or 10 V for an Inverted Reset with detent off.</li>
+<li><strong>Press.</strong> Outputs 10 V for an active CC Hold, CC Toggle or reset, and 0 V otherwise. Shift
   switches do not output press gates.</li>
 <li><strong>Independent of Rack mappings.</strong> Knobs output full 128-step CV whether mapped or unmapped,
   even if mapped to a stepped switch. Editing the switch in Rack leaves the CV unchanged. CV
@@ -1714,12 +1856,11 @@ unlinked.</p>
   switches. Outputs initialize to 0 V on initial link, disconnect, or fresh read. Bypassing the
   home MFT mutes satellite outputs. Taking MFT out of bypass restores cached turn values.</li>
 </ul>
-<h2 id="web-display">Web Display<a class="headerlink" href="#web-display" title="Permanent link">¶</a></h2>
-<p>Because the Twister has no built-in screen, MFT includes a lightweight HTTP server so you can
-park a phone, tablet, or secondary display beside the hardware. The grid mirrors the active
-bank in real time. Tap anywhere to toggle full screen.</p>
+<h2 id="displays">Displays<a class="headerlink" href="#displays" title="Permanent link">¶</a></h2>
+<p>Because the Twister has no built-in screen, MFT can show live values as a
+<a href="#web-display">web page</a> or <a href="#rack-display">inside Rack</a>.</p>
 <details class="example">
-<summary>Six Web Display layouts</summary>
+<summary>Six layouts, shown on the Web Display</summary>
 <div class="grid" style="gap: .9rem; line-height: 0" markdown="">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/figures/mft-web-modules.webp" data-desc-position="bottom"><img alt="Dark grid with module names, parameter names and turn values." loading="lazy" src="../../assets/figures/mft-web-modules.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/figures/mft-web-parameters.webp" data-desc-position="bottom"><img alt="Light grid with large parameter names and values." loading="lazy" src="../../assets/figures/mft-web-parameters.webp"></a></p>
@@ -1729,23 +1870,6 @@ bank in real time. Tap anywhere to toggle full screen.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/figures/mft-web-full.webp" data-desc-position="bottom"><img alt="Turn and shift bars, readings, press states, glyphs and the top bar together." loading="lazy" src="../../assets/figures/mft-web-full.webp"></a></p>
 </div>
 </details>
-<h3 id="network-setup">Network setup<a class="headerlink" href="#network-setup" title="Permanent link">¶</a></h3>
-<p>Right-click MFT and open <code>Display</code> → <code>Network</code>.</p>
-<ol>
-<li><strong>Host IP.</strong> Use <code>This computer (127.0.0.1)</code> for a local browser, your Rack computer’s LAN
-   IP for a phone or tablet on the same private network, or <code>All IPv4 interfaces (0.0.0.0)</code> to
-   bind every IPv4 interface. Use <code>Copy URL</code> for the matching network.</li>
-<li><strong>Port.</strong> Leave blank for automatic assignment starting at 18744, or specify a port
-   (1–65535). With multiple MFT modules, leaving the port blank gives each instance its own URL.</li>
-<li>Choose <code>Start sharing</code>. Open <code>Display</code> → <code>Network</code> again to view the address or choose
-   <code>Copy URL</code>, then open the address in your browser. Connecting does not trigger a hardware
-   re-read.</li>
-</ol>
-<p>The patch saves network settings and sharing state. MFT retries every 2 seconds if the
-saved IP or port is busy. Click <code>Stop sharing</code> before changing the IP or port.</p>
-<p><strong>Security.</strong> The Web Display serves unencrypted, read-only HTTP with no authentication. Use
-it only on trusted networks, and only open patches from trusted sources. A saved patch can
-start sharing on <code>0.0.0.0</code>.</p>
 <h3 id="layout-options">Layout options<a class="headerlink" href="#layout-options" title="Permanent link">¶</a></h3>
 <p>The patch saves all display preferences under <code>Display</code>. Choose <code>Save as default</code> to reuse
 this layout in new MFT modules.</p>
@@ -1788,7 +1912,7 @@ this layout in new MFT modules.</p>
 </tr>
 <tr>
 <td><code>Top bar</code></td>
-<td>Shows the active bank and symbol key on the page. The browser tab always shows the bank.</td>
+<td>Shows the active bank and symbol key.</td>
 </tr>
 <tr>
 <td><code>Theme</code></td>
@@ -1796,6 +1920,63 @@ this layout in new MFT modules.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="web-display">Web Display<a class="headerlink" href="#web-display" title="Permanent link">¶</a></h3>
+<p>MFT includes a lightweight HTTP server so you can park a phone, tablet, or secondary display
+beside the hardware. Tap anywhere on the page to toggle full screen. The browser tab always shows
+the bank.</p>
+<h4 id="network-setup">Network setup<a class="headerlink" href="#network-setup" title="Permanent link">¶</a></h4>
+<p>Right-click MFT and open <code>Display</code> → <code>Network</code>.</p>
+<ol>
+<li><strong>Host IP.</strong> Use <code>This computer (127.0.0.1)</code> for a local browser, your Rack computer’s LAN
+   IP for a phone or tablet on the same private network, or <code>All IPv4 interfaces (0.0.0.0)</code> to
+   bind every IPv4 interface. Use <code>Copy URL</code> for the matching network.</li>
+<li><strong>Port.</strong> Leave blank for automatic assignment starting at 18744, or specify a port
+   (1–65535). With multiple MFT modules, leaving the port blank gives each instance its own URL.</li>
+<li>Choose <code>Start sharing</code>. Open <code>Display</code> → <code>Network</code> again to view the address or choose
+   <code>Copy URL</code>, then open the address in your browser. Connecting does not trigger a hardware
+   re-read.</li>
+</ol>
+<p>The patch saves network settings and sharing state. MFT retries every 2 seconds if the
+saved IP or port is busy. Click <code>Stop sharing</code> before changing the IP or port.</p>
+<p><strong>Security.</strong> The Web Display serves unencrypted, read-only HTTP with no authentication. Use
+it only on trusted networks, and only open patches from trusted sources. A saved patch can
+start sharing on <code>0.0.0.0</code>.</p>
+<h3 id="rack-display">Rack Display<a class="headerlink" href="#rack-display" title="Permanent link">¶</a></h3>
+<p>The Rack Display stays in view wherever you scroll. Right-click MFT and choose a mode under
+<code>Display</code> → <code>Rack display</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Off</code></td>
+<td>Nothing (default).</td>
+</tr>
+<tr>
+<td><code>Active row</code></td>
+<td>The knobs you just used, in hardware order.</td>
+</tr>
+<tr>
+<td><code>Pinned grid</code></td>
+<td>All 16 knobs, with the ones you just used outlined.</td>
+</tr>
+<tr>
+<td><code>Timed grid</code></td>
+<td>The same grid, only while you use a knob.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Using a knob</strong> means a mapped turn, shifted turn or press, not a Rack edit.</li>
+<li><strong><code>Timeout</code></strong> sets how long a knob stays after you use it.</li>
+<li><strong>Active row</strong> shows the value of a shifted turn or press you use, even with <code>Values</code> off.</li>
+<li><strong>Grids</strong> move by the top grip and resize by the corners. <code>Size</code> also scales the row.</li>
+</ul>
+<p>The patch saves these settings. <code>Save as default</code> does not.</p>
 <h2 id="limitations-troubleshooting">Limitations &amp; troubleshooting<a class="headerlink" href="#limitations-troubleshooting" title="Permanent link">¶</a></h2>
 <h3 id="hardware-midi-constraints">Hardware &amp; MIDI constraints<a class="headerlink" href="#hardware-midi-constraints" title="Permanent link">¶</a></h3>
 <ul>
@@ -1807,7 +1988,8 @@ this layout in new MFT modules.</p>
 <li><strong>System channel CC 64–101.</strong> MFT blocks these CCs for CC Toggle assignments. Assign the
   switch to a different MIDI channel in the Twister Utility and refresh.</li>
 <li><strong>Non-mappable presses.</strong> Switches marked <code>Bank selector</code>, <code>Shift switch</code>, and
-  <code>Unsupported press</code> cannot be assigned as press gestures. Turns on the same knob remain usable.</li>
+  <code>Unsupported press</code> cannot be assigned as press gestures. Turns on the same knob remain usable,
+  except when a <a href="#reset-switches">reset switch selects a bank</a>.</li>
 </ul>
 <h3 id="cc-collisions-ambiguous-cc">CC collisions &amp; Ambiguous CC<a class="headerlink" href="#cc-collisions-ambiguous-cc" title="Permanent link">¶</a></h3>
 <ul>
@@ -1824,6 +2006,14 @@ this layout in new MFT modules.</p>
   message, making the active bank uncertain. Switch banks on the Twister or click refresh to
   recover, then resolve the conflict in the Twister Utility.</li>
 </ul>
+<h3 id="display-limits">Display limits<a class="headerlink" href="#display-limits" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Small screens.</strong> Text shrinks to fit, and one crowded cell sets the size for all. Show fewer
+  fields or use <code>Truncate</code>.</li>
+<li><strong>Opaque grid.</strong> In Rack, you cannot see the patch under a grid.</li>
+<li><strong>Several grids.</strong> With multiple MFT modules, all grids start in the same corner of Rack. Drag them apart.</li>
+<li><strong>Symbol key.</strong> The Rack Display hides the <code>Top bar</code> key when it does not fit.</li>
+</ul>
 <h3 id="sync-timing-edge-cases">Sync &amp; timing edge cases<a class="headerlink" href="#sync-timing-edge-cases" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Knob vs. mouse priority.</strong> Turning a hardware knob while editing the same parameter in
@@ -1835,7 +2025,7 @@ this layout in new MFT modules.</p>
   toggles, but the Twister applies updates to both. After returning to a bank, wait for the
   switch LED to sync before pressing so the hardware sends the expected on/off transition.</li>
 <li><span id="press"></span><strong>Stuck CC Hold on lost bank.</strong> If MFT loses bank tracking while
-  a CC Hold knob is pressed, the Rack parameter and satellite <code>Press</code> gate can remain high.
+  a CC Hold or reset knob is pressed, the Rack parameter and satellite <code>Press</code> gate can remain high.
   Lower the parameter in Rack, or re-sync and press and release the knob on its assigned bank.
   Satellite gates drop automatically once MFT confirms a different bank.</li>
 </ul>
